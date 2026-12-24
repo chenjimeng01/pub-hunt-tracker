@@ -132,6 +132,41 @@
     background: var(--accent); border-color: var(--accent); color: #fff;
   }
   .chip-btn:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+  .chip-btn .n { opacity: .75; font-variant-numeric: tabular-nums; }
+  .sort-select, .pipe select {
+    font-family: var(--sans); font-size: 13px; font-weight: 500; color: var(--ink-soft);
+    padding: 6px 10px; border-radius: 8px; background: var(--surface);
+    border: 1px solid var(--line-strong); cursor: pointer;
+  }
+  .sort-select:focus-visible, .pipe select:focus-visible, .pipe textarea:focus-visible {
+    outline: 2px solid var(--accent-soft); outline-offset: 2px;
+  }
+
+  /* Listing history, check quality, pipeline (all added by the page script) */
+  .hist { display: flex; flex-wrap: wrap; gap: 5px 8px; font-size: 12.5px; color: var(--ink-soft); }
+  .hist:empty { display: none; }
+  .hist span { background: var(--surface-2); border-radius: 6px; padding: 2px 8px; }
+  .hist .h-new { background: var(--accent-wash); color: var(--accent); font-weight: 600; }
+  .hist .h-cut, .hist .h-direct { background: var(--green-wash); color: var(--green); font-weight: 600; }
+  .hist .h-rise, .hist .h-weak { background: var(--amber-wash); color: var(--amber); font-weight: 600; }
+  .card[data-check="weak"] .v-ok, .card[data-check="search"] .v-ok { color: var(--ink-faint); }
+  .pipe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pipe select { font-size: 12px; padding: 5px 8px; }
+  .pipe textarea {
+    flex-basis: 100%; min-height: 58px; resize: vertical; font-family: var(--sans); font-size: 13px;
+    color: var(--ink); background: var(--surface); padding: 7px 9px;
+    border: 1px solid var(--line-strong); border-radius: 8px;
+  }
+  .card[data-stage]:not([data-stage="passed"]) { border-left: 4px solid var(--accent); }
+  .card[data-stage="passed"] { opacity: .6; }
+  .left-list { margin: 0; padding: 0; list-style: none; }
+  .left-list li {
+    display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 7px 0;
+    font-size: 13px; color: var(--ink-soft); border-bottom: 1px solid var(--line);
+  }
+  .left-list li:last-child { border-bottom: 0; }
+  .left-list strong { color: var(--ink); font-weight: 600; }
+  .left-list .when { margin-left: auto; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
 
   /* Area section */
   .area-block { margin-top: 30px; }
@@ -377,10 +412,10 @@
 <div class="wrap">
 
   <section class="stats" aria-label="Summary">
-    <div class="stat"><div class="n">59</div><div class="l">Verified live listings</div></div>
+    <div class="stat"><div class="n">58</div><div class="l">Verified live listings</div></div>
     <div class="stat"><div class="n">4</div><div class="l">Target areas covered</div></div>
     <div class="stat"><div class="n">15</div><div class="l">True pubs / bars</div></div>
-    <div class="stat"><div class="n">44</div><div class="l">Convertible (E-class)</div></div>
+    <div class="stat"><div class="n">43</div><div class="l">Convertible (E-class)</div></div>
     <div class="stat"><div class="n">12</div><div class="l">Saved portal searches</div></div>
   </section>
 
@@ -402,6 +437,33 @@
         <button class="chip-btn" data-filter="status" data-value="sale" aria-pressed="false">For sale</button>
         <button class="chip-btn" data-filter="status" data-value="let" aria-pressed="false">To let</button>
       </div>
+    </div>
+    <div class="filter-group">
+      <span class="caption">Type</span>
+      <div class="chips" id="kind-filters">
+        <button class="chip-btn" data-filter="kind" data-value="all" aria-pressed="true">All</button>
+        <button class="chip-btn" data-filter="kind" data-value="pub" aria-pressed="false">Pubs &amp; bars</button>
+        <button class="chip-btn" data-filter="kind" data-value="convertible" aria-pressed="false">Convertible</button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <span class="caption">Show</span>
+      <div class="chips" id="show-filters">
+        <button class="chip-btn" data-filter="show" data-value="active" aria-pressed="true">Active</button>
+        <button class="chip-btn" data-filter="show" data-value="pipeline" aria-pressed="false">My pipeline <span class="n" id="n-pipeline"></span></button>
+        <button class="chip-btn" data-filter="show" data-value="passed" aria-pressed="false">Passed <span class="n" id="n-passed"></span></button>
+      </div>
+    </div>
+    <div class="filter-group">
+      <label class="caption" for="sort-by">Sort</label>
+      <select class="sort-select" id="sort-by">
+        <option value="default">Tracker order</option>
+        <option value="newest">Newest on tracker</option>
+        <option value="oldest">Longest on tracker</option>
+        <option value="price-asc">Price: low to high</option>
+        <option value="price-desc">Price: high to low</option>
+        <option value="size-desc">Largest first</option>
+      </select>
     </div>
   </div>
 
@@ -1371,7 +1433,7 @@
     <section class="area-block" data-area="primrose-hill">
       <div class="area-head">
         <h2>Primrose Hill</h2>
-        <span class="count">15 listings</span>
+        <span class="count">14 listings</span>
         <span class="postcode">NW1 · NW3</span>
         <button class="pd-btn pd-area-btn" type="button" data-pc="NW1">Area check</button>
       </div>
@@ -1477,26 +1539,6 @@
           </div>
         </article>
 
-        <article class="card" data-area="primrose-hill" data-status="let" data-pc="NW3 3AJ">
-          <div class="card-tags">
-            <span class="tag let">To let</span>
-            <span class="tag leasehold">Leasehold</span>
-            <span class="tag type">Restaurant / Bar</span>
-          </div>
-          <h3>4 Erskine Road, NW3</h3>
-          <div class="price">£47,500 <span class="per">/ yr exc</span></div>
-          <p class="desc">Fully fitted restaurant/bar in Primrose Hill village proper: ~1,267 sq ft over ground + basement on the corner of Erskine Road next to Lemonia, a few steps off Regent's Park Road. Marketed by landlord agency Pearl &amp; Coutts, with a parallel CDG Leisure marketing offering a new 15-year lease (~1,200 sq ft, 40+ covers). A rare village-pitch licensed-conversion candidate at a modest rent.</p>
-          <div class="specs">
-            <span><strong>Size:</strong> ~1,267 sq ft (grd + bsmt)</span>
-            <span><strong>Lease:</strong> new 15-yr lease offered</span>
-            <span><strong>NW3 3AJ</strong></span>
-            <span class="v-ok">✓ Re-sighted in search 24 Dec (the Pearl &amp; Coutts page is still indexed and a CDG Leisure brochure generated 21 October 2026 offers the fitted ~1,200 sq ft restaurant on a new 15-year lease — recent marketing suggests still available; premium on application)</span>
-          </div>
-          <div class="card-foot">
-            <a class="src-link" href="https://www.pearl-coutts.co.uk/commercial-property/restaurant--bar/primrose-hill/erskine-road/nw3-3aj/4004" target="_blank" rel="noopener">Pearl &amp; Coutts <span class="arw">→</span></a>
-            <button class="pd-btn" type="button">PropertyData check</button>
-          </div>
-        </article>
 
         <article class="card" data-area="primrose-hill" data-status="sale" data-pc="NW1 7NL">
           <div class="card-tags">
@@ -1690,6 +1732,13 @@
 
   </div>
 
+  <!-- RECENTLY LEFT THE TRACKER (filled from data/history.json by the page script) -->
+  <section class="searches" id="left-section" hidden>
+    <h2>Recently left the tracker</h2>
+    <p class="lede" id="left-intro"></p>
+    <ul class="left-list" id="left-list"></ul>
+  </section>
+
   <!-- OFF-MARKET SIGNALS -->
   <section class="searches" id="signals">
     <h2>Off-market signals</h2>
@@ -1761,18 +1810,125 @@
 </div>
 
 <script>
+  // Filters, sorting, listing history and the personal pipeline.
+  // Everything here is derived from the card markup plus data/history.json, so the
+  // refresh agent keeps editing plain cards and never has to maintain any of it.
+  // Pipeline stages and notes are private to this browser (localStorage).
   (function () {
-    var state = { area: "all", status: "all" };
+    var state = { area: "all", status: "all", kind: "all", show: "active" };
     var buttons = document.querySelectorAll(".chip-btn");
     var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
     var blocks = Array.prototype.slice.call(document.querySelectorAll(".area-block"));
     var emptyNote = document.getElementById("empty-note");
+    var sortSel = document.getElementById("sort-by");
+    var DAY = 86400000, LEFT_WINDOW = 45;
+    var AREAS = { "marylebone": "Marylebone", "fitzrovia": "Fitzrovia", "notting-hill": "Notting Hill", "primrose-hill": "Primrose Hill" };
+    var STAGES = [["", "No stage"], ["shortlist", "★ Shortlist"], ["contacted", "Agent contacted"],
+                  ["viewing", "Viewing booked"], ["offer", "Offer in"], ["passed", "Passed"]];
 
+    function el(tag, cls, text) {
+      var n = document.createElement(tag);
+      if (cls) n.className = cls;
+      if (text != null) n.textContent = text;
+      return n;
+    }
+    function day(iso) { var p = iso.split("-"); return new Date(+p[0], p[1] - 1, +p[2]); }
+    function fmt(iso) { return day(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
+    function daysSince(iso) { return Math.max(0, Math.floor((Date.now() - day(iso)) / DAY)); }
+    function nDays(n) { return n + " day" + (n === 1 ? "" : "s"); }
+    function pounds(n) { return "£" + Number(n).toLocaleString("en-GB"); }
+    function money(t) {
+      var m = /£\s*([\d,]+(?:\.\d+)?)\s*(m|k)?\b/i.exec(t || "");
+      if (!m) return null;
+      var n = parseFloat(m[1].replace(/,/g, ""));
+      return Math.round(n * ({ m: 1e6, k: 1e3 }[(m[2] || "").toLowerCase()] || 1));
+    }
+
+    // ---- Pipeline store -------------------------------------------------
+    var PIPE_KEY = "pubhunt-pipeline-v1", pipe = {};
+    try { pipe = JSON.parse(localStorage.getItem(PIPE_KEY)) || {}; } catch (e) {}
+    function savePipe() { try { localStorage.setItem(PIPE_KEY, JSON.stringify(pipe)); } catch (e) {} }
+    function entry(url) { return pipe[url] || {}; }
+    function setEntry(url, patch) {
+      var e = pipe[url] || {};
+      Object.keys(patch).forEach(function (k) { e[k] = patch[k]; });
+      if (e.stage || e.note) pipe[url] = e; else delete pipe[url];
+      savePipe();
+    }
+
+    // ---- Facts read off each card ---------------------------------------
+    cards.forEach(function (card, i) {
+      var src = card.querySelector(".src-link");
+      var type = card.querySelector(".tag.type");
+      var price = card.querySelector(".price");
+      var headline = "";
+      if (price) { var c = price.cloneNode(true), per = c.querySelector(".per"); if (per) per.remove(); headline = c.textContent; }
+      var specs = card.querySelector(".specs"), desc = card.querySelector(".desc");
+      var sz = /([\d,]{3,})(?:\s*[–-]\s*[\d,]+)?\s*sq\s*ft/i.exec((specs ? specs.textContent : "") + " " + (desc ? desc.textContent : ""));
+      var v = card.querySelector(".v-ok"), vt = v ? v.textContent.trim() : "";
+      card.ph = {
+        index: i,
+        url: src ? src.getAttribute("href") : "",
+        kind: type && /^(pub|bar)/i.test(type.textContent.trim()) ? "pub" : "convertible",
+        value: money(headline),
+        size: sz ? parseInt(sz[1].replace(/,/g, ""), 10) : null,
+        // direct = the listing page itself was opened; search = only seen in search results.
+        check: !vt ? "" : /^✓ (Listing verified|Re-verified live|Direct )/.test(vt) ? "direct" : /^✓/.test(vt) ? "search" : "weak",
+        first: null
+      };
+      if (card.ph.check) card.setAttribute("data-check", card.ph.check);
+
+      var hist = el("div", "hist");
+      (price || card.querySelector("h3")).insertAdjacentElement("afterend", hist);
+      card.ph.hist = hist;
+      checkChip(card, null);
+      buildPipe(card);
+    });
+
+    function checkChip(card, lastDirect) {
+      var old = card.ph.hist.querySelector("[data-chip=check]");
+      var label = { direct: "✓ Checked on the listing page", search: "Seen in search results only", weak: "⚠ Unconfirmed — ring the agent" }[card.ph.check];
+      if (!label) return;
+      if (card.ph.check !== "direct" && lastDirect) label += " · listing page last opened " + fmt(lastDirect);
+      var chip = el("span", { direct: "h-direct", weak: "h-weak" }[card.ph.check] || "", label);
+      chip.setAttribute("data-chip", "check");
+      if (old) old.replaceWith(chip); else card.ph.hist.insertBefore(chip, card.ph.hist.firstChild);
+    }
+
+    function buildPipe(card) {
+      var url = card.ph.url;
+      if (!url) return;
+      var e = entry(url), box = el("div", "pipe");
+      var sel = el("select");
+      sel.setAttribute("aria-label", "Pipeline stage — " + card.querySelector("h3").textContent);
+      STAGES.forEach(function (s) { var o = el("option", null, s[1]); o.value = s[0]; sel.appendChild(o); });
+      sel.value = e.stage || "";
+      var btn = el("button", "pd-btn");
+      btn.type = "button";
+      var ta = el("textarea");
+      ta.placeholder = "Agent, viewing time, what was said…";
+      ta.setAttribute("aria-label", "Notes — " + card.querySelector("h3").textContent);
+      ta.value = e.note || "";
+      ta.hidden = !e.note;
+      function label() { btn.textContent = ta.hidden ? (ta.value.trim() ? "Show note" : "Add note") : "Hide note"; }
+      label();
+      btn.addEventListener("click", function () { ta.hidden = !ta.hidden; label(); if (!ta.hidden) ta.focus(); });
+      ta.addEventListener("input", function () { setEntry(url, { note: ta.value.trim() ? ta.value : "" }); });
+      sel.addEventListener("change", function () { setEntry(url, { stage: sel.value }); stageAttr(card); apply(); });
+      box.appendChild(sel); box.appendChild(btn); box.appendChild(ta);
+      card.insertBefore(box, card.querySelector(".card-foot"));
+      stageAttr(card);
+    }
+    function stageAttr(card) {
+      var st = entry(card.ph.url).stage;
+      if (st) card.setAttribute("data-stage", st); else card.removeAttribute("data-stage");
+    }
+
+    // ---- Filters --------------------------------------------------------
     buttons.forEach(function (btn) {
       btn.addEventListener("click", function () {
         var dim = btn.getAttribute("data-filter");
-        var val = btn.getAttribute("data-value");
-        state[dim] = val;
+        state[dim] = btn.getAttribute("data-value");
         document.querySelectorAll('.chip-btn[data-filter="' + dim + '"]').forEach(function (b) {
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
@@ -1781,11 +1937,14 @@
     });
 
     function apply() {
-      var anyVisible = false;
+      var anyVisible = false, nPipe = 0, nPassed = 0;
       cards.forEach(function (card) {
-        var okArea = state.area === "all" || card.getAttribute("data-area") === state.area;
-        var okStatus = state.status === "all" || card.getAttribute("data-status") === state.status;
-        var show = okArea && okStatus;
+        var st = entry(card.ph.url).stage || "";
+        if (st === "passed") nPassed++; else if (st) nPipe++;
+        var show = (state.area === "all" || card.getAttribute("data-area") === state.area) &&
+          (state.status === "all" || card.getAttribute("data-status") === state.status) &&
+          (state.kind === "all" || card.ph.kind === state.kind) &&
+          (state.show === "passed" ? st === "passed" : state.show === "pipeline" ? st && st !== "passed" : st !== "passed");
         card.style.display = show ? "" : "none";
         if (show) anyVisible = true;
       });
@@ -1794,7 +1953,112 @@
         block.style.display = visibleCards.length ? "" : "none";
       });
       emptyNote.hidden = anyVisible;
+      document.getElementById("n-pipeline").textContent = nPipe ? "(" + nPipe + ")" : "";
+      document.getElementById("n-passed").textContent = nPassed ? "(" + nPassed + ")" : "";
+      document.dispatchEvent(new Event("pubhunt:filtered"));
     }
+
+    // ---- Sorting (within each area) --------------------------------------
+    var SORTS = {
+      "default": function (a, b) { return a.index - b.index; },
+      "newest": function (a, b) { return cmp(b.first, a.first); },
+      "oldest": function (a, b) { return cmp(a.first, b.first, true); },
+      "price-asc": function (a, b) { return cmp(a.value, b.value, true); },
+      "price-desc": function (a, b) { return cmp(b.value, a.value); },
+      "size-desc": function (a, b) { return cmp(b.size, a.size); }
+    };
+    // Unknown values (POA, no size, no history) always sink to the end.
+    function cmp(x, y, asc) {
+      if (x == null && y == null) return 0;
+      if (x == null) return asc ? 1 : -1;
+      if (y == null) return asc ? -1 : 1;
+      return x < y ? -1 : x > y ? 1 : 0;
+    }
+    function sort() {
+      var by = SORTS[sortSel.value] || SORTS["default"];
+      blocks.forEach(function (block) {
+        var grid = block.querySelector(".grid");
+        if (!grid) return;
+        Array.prototype.slice.call(grid.querySelectorAll(".card"))
+          .sort(function (a, b) { return by(a.ph, b.ph) || a.ph.index - b.ph.index; })
+          .forEach(function (c) { grid.appendChild(c); });
+      });
+    }
+    try { if (SORTS[localStorage.getItem("pubhunt-sort")]) sortSel.value = localStorage.getItem("pubhunt-sort"); } catch (e) {}
+    sortSel.addEventListener("change", function () {
+      try { localStorage.setItem("pubhunt-sort", sortSel.value); } catch (e) {}
+      sort();
+    });
+
+    // ---- History (data/history.json) -------------------------------------
+    function historyChips(card, rec) {
+      var box = card.ph.hist;
+      card.ph.first = rec.first_seen;
+      checkChip(card, rec.last_direct);
+      var n = daysSince(rec.first_seen);
+      box.appendChild(n <= 7
+        ? el("span", "h-new", n ? "New — on tracker " + nDays(n) : "New today")
+        : el("span", null, "On tracker " + nDays(n) + " · since " + fmt(rec.first_seen)));
+      var pts = (rec.prices || []).filter(function (p) { return p.value != null; });
+      var last = pts[pts.length - 1], prev = pts[pts.length - 2];
+      if (prev && last.value !== prev.value) {
+        var pct = Math.round(((last.value - prev.value) / prev.value) * 100);
+        var cut = last.value < prev.value;
+        box.appendChild(el("span", cut ? "h-cut" : "h-rise",
+          (cut ? "Price cut " : "Price up ") + pounds(prev.value) + " → " + pounds(last.value) +
+          " (" + (pct > 0 ? "+" : "") + pct + "%) · " + fmt(last.date)));
+      }
+    }
+
+    function leftList(listings) {
+      var rows = Object.keys(listings).map(function (url) { var r = listings[url]; r.url = url; return r; })
+        .filter(function (r) { return r.removed && r.removed !== r.first_seen && daysSince(r.removed) <= LEFT_WINDOW; })
+        .sort(function (a, b) { return a.removed < b.removed ? 1 : a.removed > b.removed ? -1 : 0; });
+      if (!rows.length) return;
+      var list = document.getElementById("left-list"), spans = [];
+      rows.forEach(function (r) {
+        var tracked = Math.round((day(r.removed) - day(r.first_seen)) / DAY);
+        spans.push(tracked);
+        var li = el("li");
+        li.appendChild(el("strong", null, r.title));
+        li.appendChild(el("span", null, AREAS[r.area] || r.area));
+        var p = r.prices && r.prices[r.prices.length - 1];
+        if (p && p.price) li.appendChild(el("span", null, p.price));
+        li.appendChild(el("span", null, "tracked " + nDays(tracked)));
+        if (r.note) li.appendChild(el("span", null, r.note));
+        var st = entry(r.url).stage;
+        if (st && st !== "passed") {
+          li.appendChild(el("span", "tag exit", "Was in your pipeline: " + STAGES.filter(function (s) { return s[0] === st; })[0][1]));
+        }
+        li.appendChild(el("span", "when", "left " + fmt(r.removed)));
+        list.appendChild(li);
+      });
+      spans.sort(function (a, b) { return a - b; });
+      var median = spans[Math.floor((spans.length - 1) / 2)];
+      document.getElementById("left-intro").textContent = rows.length + " listing" + (rows.length === 1 ? "" : "s") +
+        " dropped off in the last " + LEFT_WINDOW + " days — let, sold, under offer or withdrawn. Half of them were gone within " +
+        nDays(median) + " of first appearing here.";
+      document.getElementById("left-section").hidden = false;
+    }
+
+    fetch("data/history.json")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        var listings = (j && j.listings) || {}, alias = {};
+        Object.keys(listings).forEach(function (u) {
+          (listings[u].aliases || []).forEach(function (a) { alias[a] = u; });
+        });
+        cards.forEach(function (card) {
+          var rec = listings[card.ph.url] || listings[alias[card.ph.url]];
+          if (rec && !card.ph.first) historyChips(card, rec);
+        });
+        sort();
+        leftList(listings);
+      })
+      .catch(function () {});
+
+    sort();
+    apply();
   })();
 
   // On-demand PropertyData checks via Supabase edge function.
@@ -2347,6 +2611,27 @@
         });
       });
       sync(false);
+      nearbyPubs(pubs);
+    }
+
+    // "N trading pubs within ~300 m" on each card that has a full postcode.
+    // Measured from the postcode centre, so the count is approximate.
+    function nearbyPubs(pubs) {
+      var RADIUS = 300;
+      function metres(a, b) {
+        var k = Math.PI / 180, x = (b[1] - a[1]) * k * Math.cos(((a[0] + b[0]) / 2) * k), y = (b[0] - a[0]) * k;
+        return Math.sqrt(x * x + y * y) * 6371000;
+      }
+      cards.forEach(function (card) {
+        var loc = locate(norm(card.getAttribute("data-pc")));
+        var box = card.querySelector(".hist");
+        if (!loc || loc.approx || !box) return;
+        var near = pubs.filter(function (p) { return p.lat != null && metres(loc.ll, [p.lat, p.lng]) <= RADIUS; });
+        var chip = document.createElement("span");
+        chip.textContent = near.length + " trading pub" + (near.length === 1 ? "" : "s") + " within ~" + RADIUS + " m";
+        chip.title = near.map(function (p) { return p.name; }).slice(0, 12).join(", ");
+        box.appendChild(chip);
+      });
     }
 
     function loadPubs() {
@@ -2372,6 +2657,8 @@
     document.querySelectorAll(".chip-btn").forEach(function (b) {
       b.addEventListener("click", function () { sync(true); });
     });
+    // A pipeline change (e.g. marking a card Passed) also changes which cards show.
+    document.addEventListener("pubhunt:filtered", function () { sync(false); });
 
     var keys = [];
     cards.forEach(function (c) {

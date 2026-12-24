@@ -136,7 +136,38 @@ A scheduled cloud agent refreshes the listings twice a week. The procedure:
    strong lead — flag it prominently. If a register is down or unsearchable,
    skip it and say so; do not guess.
 
-7. **Commit and push** to `main` with message `refresh: <date> — N listings, M new`.
+7. **Rebuild the listing history**: `python3 scripts/build_history.py` (no network, a
+   few seconds). It rewrites `data/history.json` — first-seen dates, price changes,
+   last direct check and departures — which the page shows on every card and in the
+   "Recently left the tracker" section. Commit that file with `index.html`.
+
+8. **Commit and push** to `main` with message `refresh: <date> — N listings, M new`.
+
+### What the page derives from the cards (do not hand-maintain)
+
+The page script adds these to each card at load time — never write them into the markup:
+
+- **Check badge**, read from the first words of the card's `.v-ok` line. Start it with
+  `✓ Listing verified live <date>` **only** when the listing's own detail page was opened
+  this run and showed the property as available. A sighting in search results is
+  `✓ Re-sighted in search <date>` (badge: "Seen in search results only"); anything
+  doubtful starts with `⚠` (badge: "Unconfirmed — ring the agent"). Be strict: a card
+  wrongly marked verified is how 4 Erskine Road stayed on the page after it had gone.
+- **Time on tracker and price moves**, from `data/history.json`. A listing is identified
+  by its `.src-link` URL, so keep the same URL from run to run where possible; if the link
+  must change, keep the `h3` unchanged in that run so the history carries over.
+- **Pipeline stage and notes** (Shortlist / Agent contacted / Viewing booked / Offer in /
+  Passed) — the user's own, stored in their browser, keyed by the same URL.
+- **Trading pubs within ~300 m**, from `data/pubs.json`, for cards with a full postcode.
+
+### Known gone — do not re-add
+
+Listings the user knows have gone even though old agent pages are still indexed. Never
+re-add these from a search sighting; only a freshly opened detail page showing the
+property as newly available overrides this list.
+
+- **4 Erskine Road, NW3 3AJ** (ex-Manna; Pearl & Coutts / CDG Leisure) — taken by another
+  party, reported by the user 24 Dec 2026.
 
 ## Off-market signals architecture
 

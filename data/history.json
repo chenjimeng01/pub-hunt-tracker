@@ -1,0 +1,1552 @@
+{
+ "schema": 1,
+ "generated": "2026-12-24",
+ "note": "Built by scripts/build_history.py from the git history of index.html. Dates are when the tracker first/last showed a listing, not when the agent listed it.",
+ "listings": {
+  "https://www.onthemarket.com/details/9537554/": {
+   "first_seen": "2026-07-27",
+   "prices": [
+    {
+     "date": "2026-07-27",
+     "price": "£48,000",
+     "value": 48000
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "Pub lease, Marylebone",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-07-27",
+   "removed": "2026-07-28"
+  },
+  "https://www.onthemarket.com/details/9693080/": {
+   "first_seen": "2026-07-27",
+   "prices": [
+    {
+     "date": "2026-07-27",
+     "price": "£58,500",
+     "value": 58500
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "Charlotte Street, W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-07-27",
+   "removed": "2026-07-28"
+  },
+  "https://www.onthemarket.com/details/9824018/": {
+   "first_seen": "2026-07-27",
+   "prices": [
+    {
+     "date": "2026-07-27",
+     "price": "£229,000",
+     "value": 229000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-09-28",
+   "title": "Whitfield Street, W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-09-28",
+   "removed": "2026-10-01"
+  },
+  "https://www.onthemarket.com/for-sale/commercial/property/primrose-hill/": {
+   "first_seen": "2026-07-27",
+   "prices": [
+    {
+     "date": "2026-07-27",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "42 Gloucester Avenue, NW1 8JD",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-07-27",
+   "removed": "2026-07-28"
+  },
+  "https://www.rightmove.co.uk/commercial-property-for-sale/Notting-Hill.html": {
+   "first_seen": "2026-07-27",
+   "prices": [
+    {
+     "date": "2026-07-27",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "Freehold corner building, near Holland Park",
+   "area": "notting-hill",
+   "status": "sale",
+   "last_seen": "2026-07-27",
+   "removed": "2026-07-28"
+  },
+  "https://www.rightmove.co.uk/commercial-property-to-let/Primrose-Hill.html": {
+   "first_seen": "2026-07-27",
+   "prices": [
+    {
+     "date": "2026-07-27",
+     "price": "£50,000",
+     "value": 50000
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "Chalk Farm Road, NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-07-27",
+   "removed": "2026-07-28"
+  },
+  "https://www.rightmove.co.uk/properties/129134873": {
+   "first_seen": "2026-07-27",
+   "prices": [
+    {
+     "date": "2026-07-27",
+     "price": "£2,250,000+",
+     "value": 2250000
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "The Harcourt, 32 Harcourt Street",
+   "area": "marylebone",
+   "status": "sale",
+   "last_seen": "2026-07-27",
+   "removed": "2026-07-28"
+  },
+  "https://www.zoopla.co.uk/for-sale/commercial/details/71585353/": {
+   "first_seen": "2026-07-27",
+   "prices": [
+    {
+     "date": "2026-07-27",
+     "price": "£395,000",
+     "value": 395000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "Dorset Street, W1U",
+   "area": "marylebone",
+   "status": "sale",
+   "last_seen": "2026-11-12",
+   "removed": "2026-11-16"
+  },
+  "https://www.zoopla.co.uk/to-rent/commercial/details/68342914/": {
+   "first_seen": "2026-07-27",
+   "prices": [
+    {
+     "date": "2026-07-27",
+     "price": "£84,000",
+     "value": 84000
+    }
+   ],
+   "aliases": [
+    "https://www.primelocation.com/to-rent/commercial/details/67143180/",
+    "https://www.zoopla.co.uk/to-rent/commercial/details/68342914/"
+   ],
+   "last_direct": "2026-11-08",
+   "title": "Old Marylebone Road, NW1",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.zoopla.co.uk/to-rent/commercial/details/70393281/": {
+   "first_seen": "2026-07-27",
+   "prices": [
+    {
+     "date": "2026-07-27",
+     "price": "£80,000",
+     "value": 80000
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "Westbourne Grove, W2",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-07-27",
+   "removed": "2026-07-28"
+  },
+  "https://www.rightmove.co.uk/properties/169464764": {
+   "first_seen": "2026-07-28",
+   "prices": [
+    {
+     "date": "2026-07-28",
+     "price": "£2,475,000",
+     "value": 2475000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-09-14",
+   "title": "The Albert, 11 Princess Road",
+   "area": "primrose-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.zoopla.co.uk/for-sale/commercial/details/73755611/": {
+   "first_seen": "2026-07-28",
+   "prices": [
+    {
+     "date": "2026-07-28",
+     "price": "£150,000",
+     "value": 150000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-09-14",
+   "title": "Daventry Street, NW1",
+   "area": "marylebone",
+   "status": "sale",
+   "last_seen": "2026-11-09",
+   "removed": "2026-11-12"
+  },
+  "https://www.zoopla.co.uk/to-rent/commercial/details/71624714/": {
+   "first_seen": "2026-07-28",
+   "prices": [
+    {
+     "date": "2026-07-28",
+     "price": "£50,000",
+     "value": 50000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "61 Chalk Farm Road, NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.zoopla.co.uk/to-rent/commercial/details/71819859/": {
+   "first_seen": "2026-07-28",
+   "prices": [
+    {
+     "date": "2026-07-28",
+     "price": "£100,000",
+     "value": 100000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "Pembridge Road, W11",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/f7d70e8f859498320ab1d322f23b612e-Portobello%20Road%20140%20Notting%20Hill%20London%20W11%202DZ%20Ground%20%20Lower%20Ground%20Floor.pdf": {
+   "first_seen": "2026-09-07",
+   "prices": [
+    {
+     "date": "2026-09-07",
+     "price": "£65,000",
+     "value": 65000
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "140 Portobello Road, W11",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-11-08",
+   "removed": "2026-11-08"
+  },
+  "https://rib.co.uk/property/55-57-charlotte-street-london/": {
+   "first_seen": "2026-09-17",
+   "prices": [
+    {
+     "date": "2026-09-17",
+     "price": "£8,850,000",
+     "value": 8850000
+    },
+    {
+     "date": "2026-10-01",
+     "price": "£9,500,000",
+     "value": 9500000
+    }
+   ],
+   "aliases": [
+    "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/d0d41a00984537a1e94d9638bbe82ea8-charlotte-st-5557-london-w1t-4pd-2-latest.pdf"
+   ],
+   "last_direct": "2026-10-08",
+   "title": "55–57 Charlotte Street, W1T",
+   "area": "fitzrovia",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.zoopla.co.uk/to-rent/commercial/details/71778442/": {
+   "first_seen": "2026-09-17",
+   "prices": [
+    {
+     "date": "2026-09-17",
+     "price": "£85,000",
+     "value": 85000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "1 Denbigh Road, W11",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://agg.uk.com/properties/lonl672": {
+   "first_seen": "2026-09-21",
+   "prices": [
+    {
+     "date": "2026-09-21",
+     "price": "£150,000",
+     "value": 150000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-07",
+   "title": "The George & Dragon, 151 Cleveland Street, W1T",
+   "area": "fitzrovia",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.pearl-coutts.co.uk/commercial-property/restaurant--bar/fitzrovia/great-portland-street/w1w-6pq/4003": {
+   "first_seen": "2026-09-21",
+   "prices": [
+    {
+     "date": "2026-09-21",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "110 Great Portland Street, W1W",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-21",
+   "removed": "2026-12-24"
+  },
+  "https://www.primelocation.com/to-rent/details/71689737/": {
+   "first_seen": "2026-09-21",
+   "prices": [
+    {
+     "date": "2026-09-21",
+     "price": "£95,000",
+     "value": 95000
+    }
+   ],
+   "aliases": [
+    "https://elementproperties.co.uk/property/chalk-farm-road-london-nw1-8an-11/",
+    "https://www.rightmove.co.uk/properties/168813197"
+   ],
+   "last_direct": "2026-11-08",
+   "title": "Chalk Farm Road (double-fronted), NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://property.jll.co.uk/rent-retail-high-street/retail-high-street-rent-london-w11-1pr-193274": {
+   "first_seen": "2026-09-24",
+   "prices": [
+    {
+     "date": "2026-09-24",
+     "price": "POA",
+     "value": null
+    },
+    {
+     "date": "2026-10-01",
+     "price": "£140,000",
+     "value": 140000
+    },
+    {
+     "date": "2026-10-22",
+     "price": "£115,000",
+     "value": 115000
+    },
+    {
+     "date": "2026-11-05",
+     "price": "£140,000",
+     "value": 140000
+    },
+    {
+     "date": "2026-11-08",
+     "price": "£115,000",
+     "value": 115000
+    },
+    {
+     "date": "2026-11-08",
+     "price": "£140,000",
+     "value": 140000
+    },
+    {
+     "date": "2026-11-12",
+     "price": "£125,000",
+     "value": 125000
+    },
+    {
+     "date": "2026-11-26",
+     "price": "£140,000",
+     "value": 140000
+    },
+    {
+     "date": "2026-12-03",
+     "price": "£125,000",
+     "value": 125000
+    }
+   ],
+   "aliases": [
+    "https://property.jll.co.uk/rent-retail-high-street/retail-high-street-rent-london-w11-1pr-193274",
+    "https://www.loopnet.co.uk/listing/137-ladbroke-grove-london/41697879/",
+    "https://www.rightmove.co.uk/properties/174051788"
+   ],
+   "last_direct": null,
+   "title": "137 Ladbroke Grove, W11",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.onthemarket.com/details/10318163/": {
+   "first_seen": "2026-09-24",
+   "prices": [
+    {
+     "date": "2026-09-24",
+     "price": "£150,000",
+     "value": 150000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-10-08",
+   "title": "215 Baker Street, NW1",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-10-19",
+   "removed": "2026-10-22"
+  },
+  "https://www.onthemarket.com/details/9804102/": {
+   "first_seen": "2026-09-24",
+   "prices": [
+    {
+     "date": "2026-09-24",
+     "price": "£72,000",
+     "value": 72000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-09-24",
+   "title": "Picton Place, W1U",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-10-01",
+   "removed": "2026-10-05"
+  },
+  "https://www.pearl-coutts.co.uk/commercial-property/restaurant--bar/fitzrovia/maple-street/w1t-6hw/3886": {
+   "first_seen": "2026-09-24",
+   "prices": [
+    {
+     "date": "2026-09-24",
+     "price": "POA",
+     "value": null
+    },
+    {
+     "date": "2026-10-01",
+     "price": "£60,000",
+     "value": 60000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-09",
+   "title": "56 Maple Street, W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.primelocation.com/to-rent/details/73434677/": {
+   "first_seen": "2026-09-24",
+   "prices": [
+    {
+     "date": "2026-09-24",
+     "price": "£100,000",
+     "value": 100000
+    },
+    {
+     "date": "2026-12-14",
+     "price": "£105,000",
+     "value": 105000
+    }
+   ],
+   "aliases": [
+    "https://breckergrossmith.co.uk/property-to-let/57-58-chalk-farm-road-london",
+    "https://www.primelocation.com/to-rent/details/71255758/"
+   ],
+   "last_direct": "2026-10-15",
+   "title": "57–58 Chalk Farm Road (ex-Nando's), NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://search.savills.com/property-detail/gb1134s204946": {
+   "first_seen": "2026-10-01",
+   "prices": [
+    {
+     "date": "2026-10-01",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-30",
+   "title": "12 Blenheim Crescent, W11",
+   "area": "notting-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.loopnet.com/Listing/32-Harcourt-St-London/27167409/": {
+   "first_seen": "2026-10-05",
+   "prices": [
+    {
+     "date": "2026-10-05",
+     "price": "£2,250,000",
+     "value": 2250000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-10-15",
+   "title": "The Harcourt, 32 Harcourt Street",
+   "area": "marylebone",
+   "status": "sale",
+   "last_seen": "2026-10-15",
+   "removed": "2026-10-19"
+  },
+  "https://www.restaurant-property.co.uk/properties/fitzrovia-london-restaurant-1": {
+   "first_seen": "2026-10-05",
+   "prices": [
+    {
+     "date": "2026-10-05",
+     "price": "£285,000",
+     "value": 285000
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "Charlotte Street (corner site), W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.zoopla.co.uk/to-rent/commercial/details/66737995/": {
+   "first_seen": "2026-10-05",
+   "prices": [
+    {
+     "date": "2026-10-05",
+     "price": "£67,500",
+     "value": 67500
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "148 Regents Park Road, NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://rib.co.uk/property/218-portobello-road-notting-hill-london/": {
+   "first_seen": "2026-10-08",
+   "prices": [
+    {
+     "date": "2026-10-08",
+     "price": "£70,000",
+     "value": 70000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "218 Portobello Road, W11",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://agg.uk.com/properties/lonf592-1": {
+   "first_seen": "2026-10-15",
+   "prices": [
+    {
+     "date": "2026-10-15",
+     "price": "£2,300,000",
+     "value": 2300000
+    },
+    {
+     "date": "2026-11-05",
+     "price": "Offers invited",
+     "value": null
+    },
+    {
+     "date": "2026-11-08",
+     "price": "£2,300,000",
+     "value": 2300000
+    },
+    {
+     "date": "2026-11-08",
+     "price": "Offers invited",
+     "value": null
+    },
+    {
+     "date": "2026-11-23",
+     "price": "£2,300,000",
+     "value": 2300000
+    },
+    {
+     "date": "2026-12-17",
+     "price": "Offers invited",
+     "value": null
+    }
+   ],
+   "aliases": [
+    "https://agg.uk.com/sites/default/files/2026-08/Green%20Man%20PH%2C%20W2.pdf",
+    "https://www.rightmove.co.uk/properties/764894627154065"
+   ],
+   "last_direct": null,
+   "title": "The Green Man, 308 Edgware Road",
+   "area": "notting-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://search.savills.com/property-detail/gb0456s129820": {
+   "first_seen": "2026-10-15",
+   "prices": [
+    {
+     "date": "2026-10-15",
+     "price": "POA",
+     "value": null
+    },
+    {
+     "date": "2026-10-26",
+     "price": "£1,400,000",
+     "value": 1400000
+    }
+   ],
+   "aliases": [
+    "https://propertylink.estatesgazette.com/property-details/6870454-former-joe-s-78-79-chalk-farm-road"
+   ],
+   "last_direct": null,
+   "title": "Former Joe's, 78–79 Chalk Farm Road",
+   "area": "primrose-hill",
+   "status": "sale",
+   "last_seen": "2026-10-26",
+   "removed": "2026-10-29"
+  },
+  "https://www.primelocation.com/to-rent/details/74510637/": {
+   "first_seen": "2026-10-15",
+   "prices": [
+    {
+     "date": "2026-10-15",
+     "price": "£45,000",
+     "value": 45000
+    }
+   ],
+   "aliases": [
+    "https://www.onthemarket.com/details/15868637/",
+    "https://www.primelocation.com/to-rent/details/68682528/"
+   ],
+   "last_direct": "2026-11-02",
+   "title": "Lisson Grove, NW1",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://rib.co.uk/property/14-charlotte-street-fitzrovia-london/": {
+   "first_seen": "2026-10-19",
+   "prices": [
+    {
+     "date": "2026-10-19",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-10-19",
+   "title": "14 Charlotte Street, W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-11-08",
+   "removed": "2026-11-08"
+  },
+  "https://www.cdgleisure.com/find-a-property/properties/158266-the-monarchy-bar-40-42-chalk-farm-road-london": {
+   "first_seen": "2026-10-22",
+   "prices": [
+    {
+     "date": "2026-10-22",
+     "price": "£162,500",
+     "value": 162500
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "The Monarchy Bar, 40–42 Chalk Farm Road",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-11-08",
+   "removed": "2026-11-08"
+  },
+  "https://medwayandlaw.co.uk/properties/44-chalk-farm-rd-london-nw1-8aj/": {
+   "first_seen": "2026-10-26",
+   "prices": [
+    {
+     "date": "2026-10-26",
+     "price": "£50,000",
+     "value": 50000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-10-26",
+   "title": "44 Chalk Farm Road, NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.proplist.com/listing/cdg-leisure-london/picton-pl": {
+   "first_seen": "2026-10-26",
+   "prices": [
+    {
+     "date": "2026-10-26",
+     "price": "£85,000",
+     "value": 85000
+    },
+    {
+     "date": "2026-11-19",
+     "price": "£75,000",
+     "value": 75000
+    },
+    {
+     "date": "2026-11-26",
+     "price": "£85,000",
+     "value": 85000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-10-26",
+   "title": "Picton Place, W1U",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.pearl-coutts.co.uk/commercial-property/restaurant--bar/primrose-hill/erskine-road/nw3-3aj/4004": {
+   "first_seen": "2026-10-29",
+   "prices": [
+    {
+     "date": "2026-10-29",
+     "price": "£47,500",
+     "value": 47500
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "4 Erskine Road, NW3",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": "2026-12-24",
+   "note": "Taken by another party (reported 24 Dec)"
+  },
+  "https://www.loopnet.co.uk/listing/37-40-berners-st-london/40596477/": {
+   "first_seen": "2026-11-02",
+   "prices": [
+    {
+     "date": "2026-11-02",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [
+    "https://images.loopnet.ca/d2/6IXwAd0M4ZJJOb-xRJA28A9G4U7H0o76MiCIi8a6L9A/Brochure.pdf"
+   ],
+   "last_direct": "2026-11-02",
+   "title": "37–40 Berners Street, W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://tkretailproperty.com/2026/06/30/55-camden-high-street-london-nw1-7jh-pub-restaurant-retail-with-residential-upper-part-to-let-on-new-lease/": {
+   "first_seen": "2026-11-05",
+   "prices": [
+    {
+     "date": "2026-11-05",
+     "price": "£150,000",
+     "value": 150000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "55 Camden High Street (ex-Be At One), NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-03",
+   "removed": "2026-12-07"
+  },
+  "https://www.rightbiz.co.uk/buy_business/for_sale/631149_london.html": {
+   "first_seen": "2026-11-05",
+   "prices": [
+    {
+     "date": "2026-11-05",
+     "price": "£4,300,000",
+     "value": 4300000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-08",
+   "title": "Camden music venue (confidential), NW1",
+   "area": "primrose-hill",
+   "status": "sale",
+   "last_seen": "2026-11-09",
+   "removed": "2026-11-12"
+  },
+  "https://propertylink.estatesgazette.com/property-details/6870454-former-joe-s-78-79-chalk-farm-road": {
+   "first_seen": "2026-11-08",
+   "prices": [
+    {
+     "date": "2026-11-08",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "Former Joe's, 78–79 Chalk Farm Road",
+   "area": "primrose-hill",
+   "status": "sale",
+   "last_seen": "2026-11-08",
+   "removed": "2026-11-08"
+  },
+  "https://www.primelocation.com/to-rent/details/65126106/": {
+   "first_seen": "2026-11-09",
+   "prices": [
+    {
+     "date": "2026-11-09",
+     "price": "£150,000",
+     "value": 150000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-09",
+   "title": "Baker Street, W1U",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.primelocation.com/to-rent/details/74659972/": {
+   "first_seen": "2026-11-09",
+   "prices": [
+    {
+     "date": "2026-11-09",
+     "price": "£120,000",
+     "value": 120000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-09",
+   "title": "Paddington Street, W1U",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://agg.uk.com/properties/lonf691": {
+   "first_seen": "2026-11-12",
+   "prices": [
+    {
+     "date": "2026-11-12",
+     "price": "£3,250,000",
+     "value": 3250000
+    }
+   ],
+   "aliases": [
+    "https://www.loopnet.com/Listing/30-Inverness-St-London/35020853/"
+   ],
+   "last_direct": "2026-11-12",
+   "title": "The Good Mixer, 28–30 Inverness Street",
+   "area": "primrose-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.loopnet.co.uk/listing/3-7-delancey-st-london/34623953/": {
+   "first_seen": "2026-11-12",
+   "prices": [
+    {
+     "date": "2026-11-12",
+     "price": "£4,300,000",
+     "value": 4300000
+    },
+    {
+     "date": "2026-11-26",
+     "price": "£4,000,000",
+     "value": 4000000
+    }
+   ],
+   "aliases": [
+    "https://www.loopnet.com/Listing/3-7-Delancey-St-London/34623953/"
+   ],
+   "last_direct": null,
+   "title": "The Forge, 3–7 Delancey Street, NW1",
+   "area": "primrose-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.rightmove.co.uk/properties/136319153": {
+   "first_seen": "2026-11-12",
+   "prices": [
+    {
+     "date": "2026-11-12",
+     "price": "£45,000",
+     "value": 45000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-12",
+   "title": "The Golden Lion, 88 Royal College Street",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.rightmove.co.uk/properties/146640005": {
+   "first_seen": "2026-11-12",
+   "prices": [
+    {
+     "date": "2026-11-12",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-12",
+   "title": "The Old Grey, 28 Maple Street, W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.cdgleisure.com/find-a-property/properties/287826-fitzrovia-london": {
+   "first_seen": "2026-11-16",
+   "prices": [
+    {
+     "date": "2026-11-16",
+     "price": "£96,000",
+     "value": 96000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-16",
+   "title": "Members' bar / nightclub, Fitzrovia W1T (confidential)",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-07",
+   "removed": "2026-12-10"
+  },
+  "https://www.pearl-coutts.co.uk/commercial-property/public-house/fitzrovia/the-grafton-arms/w1t-5du/1700": {
+   "first_seen": "2026-11-16",
+   "prices": [
+    {
+     "date": "2026-11-16",
+     "price": "£200,000",
+     "value": 200000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-16",
+   "title": "The Grafton Arms, 72 Grafton Way, W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.loopnet.com/Listing/3-Hereford-Rd-London/41071505/": {
+   "first_seen": "2026-11-19",
+   "prices": [
+    {
+     "date": "2026-11-19",
+     "price": "≈US$1.48m",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-19",
+   "title": "3 Hereford Road, W2",
+   "area": "notting-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.primelocation.com/for-sale/details/73396289/": {
+   "first_seen": "2026-11-19",
+   "prices": [
+    {
+     "date": "2026-11-19",
+     "price": "£1,750,000",
+     "value": 1750000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-19",
+   "title": "Notting Hill Gate (restaurant investment), W11",
+   "area": "notting-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.stonegatepubpartners.co.uk/find-a-pub/belushis-camden-town_030186": {
+   "first_seen": "2026-11-19",
+   "prices": [
+    {
+     "date": "2026-11-19",
+     "price": "£2,500",
+     "value": 2500
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-23",
+   "title": "Belushi's (former Wheatsheaf), 48–50 Camden High Street",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-11-23",
+   "removed": "2026-11-26"
+  },
+  "https://www.stonegatepubpartners.co.uk/find-a-pub/northumberland-arms_031787": {
+   "first_seen": "2026-11-19",
+   "prices": [
+    {
+     "date": "2026-11-19",
+     "price": "£2,019",
+     "value": 2019
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-19",
+   "title": "The Northumberland Arms, 119 Tottenham Court Road",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://search.savills.com/property-detail/gb1134l205231": {
+   "first_seen": "2026-11-30",
+   "prices": [
+    {
+     "date": "2026-11-30",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-14",
+   "title": "2 Notting Hill Gate, W11",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.zoopla.co.uk/to-rent/commercial/details/68950221/": {
+   "first_seen": "2026-11-30",
+   "prices": [
+    {
+     "date": "2026-11-30",
+     "price": "£135,000",
+     "value": 135000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-11-30",
+   "title": "Unit 1, 29–33 Chalk Farm Road, NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-03",
+   "removed": "2026-12-07"
+  },
+  "https://assets.savills.com/properties/GB1134L304627/b9aa57913f8ad1c9c984d0b121c43c78-westbourne-grove-56.pdf": {
+   "first_seen": "2026-12-03",
+   "prices": [
+    {
+     "date": "2026-12-03",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-03",
+   "title": "56 Westbourne Grove, W2",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://portmanestate.co.uk/wp-content/uploads/2026/07/23-New-Quebec-Street-Marketing-Particulars-3.pdf": {
+   "first_seen": "2026-12-03",
+   "prices": [
+    {
+     "date": "2026-12-03",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [
+    "https://search.savills.com/property-detail/gb1135l107891"
+   ],
+   "last_direct": "2026-12-03",
+   "title": "23 New Quebec Street, W1H",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.rightmove.co.uk/properties/159854345": {
+   "first_seen": "2026-12-03",
+   "prices": [
+    {
+     "date": "2026-12-03",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-03",
+   "title": "32 Bryanston Street, W1H",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.zoopla.co.uk/to-rent/commercial/details/68445434/": {
+   "first_seen": "2026-12-07",
+   "prices": [
+    {
+     "date": "2026-12-07",
+     "price": "£52,000",
+     "value": 52000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-07",
+   "title": "105 Parkway, NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.loopnet.com/Listing/133-Notting-Hill-Gate-London/32094747": {
+   "first_seen": "2026-12-10",
+   "prices": [
+    {
+     "date": "2026-12-10",
+     "price": "£85,000",
+     "value": 85000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-10",
+   "title": "133 Notting Hill Gate, W11",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://search.savills.com/property-detail/gb1134l198864": {
+   "first_seen": "2026-12-14",
+   "prices": [
+    {
+     "date": "2026-12-14",
+     "price": "£165,000",
+     "value": 165000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-14",
+   "title": "9–10 Market Place, W1W",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://sothebysrealty.co.uk/properties/buy/whole-building-for-sale-london-paddington-chilworth-street-06982/": {
+   "first_seen": "2026-12-14",
+   "prices": [
+    {
+     "date": "2026-12-14",
+     "price": "£6,500,000",
+     "value": 6500000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-14",
+   "title": "Cleveland Arms, 28 Chilworth Street, W2",
+   "area": "notting-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.loopnet.com/Listing/113-Bayham-St-London/40435811/": {
+   "first_seen": "2026-12-14",
+   "prices": [
+    {
+     "date": "2026-12-14",
+     "price": "£77,500",
+     "value": 77500
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-14",
+   "title": "Ex-BrewDog, 113 Bayham Street, NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.loopnet.com/Listing/136-Marylebone-Rd-London/33390614/": {
+   "first_seen": "2026-12-14",
+   "prices": [
+    {
+     "date": "2026-12-14",
+     "price": "£80,000",
+     "value": 80000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-14",
+   "title": "136 Marylebone Road, NW1",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.loopnet.com/Listing/28-Rathbone-Pl-London/39346065": {
+   "first_seen": "2026-12-14",
+   "prices": [
+    {
+     "date": "2026-12-14",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-14",
+   "title": "28 Rathbone Place (basement bar), W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.rightmove.co.uk/properties/773378649268624": {
+   "first_seen": "2026-12-14",
+   "prices": [
+    {
+     "date": "2026-12-14",
+     "price": "£110,000",
+     "value": 110000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-14",
+   "title": "14 Charlotte Street, W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.zoopla.co.uk/for-sale/commercial/details/71635231": {
+   "first_seen": "2026-12-14",
+   "prices": [
+    {
+     "date": "2026-12-14",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-14",
+   "title": "22 Pembridge Road, W11",
+   "area": "notting-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://agg.uk.com/sites/default/files/2026-04/Particulars%20-%20Westbourne%20Grove.pdf": {
+   "first_seen": "2026-12-17",
+   "prices": [
+    {
+     "date": "2026-12-17",
+     "price": "£108,000",
+     "value": 108000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-17",
+   "title": "21–23 Westbourne Grove, W2",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://search.savills.com/property-detail/gb1134l144644": {
+   "first_seen": "2026-12-17",
+   "prices": [
+    {
+     "date": "2026-12-17",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-17",
+   "title": "68–69 Welbeck Street, W1G",
+   "area": "marylebone",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://search.savills.com/property-detail/gb1134l236600": {
+   "first_seen": "2026-12-17",
+   "prices": [
+    {
+     "date": "2026-12-17",
+     "price": "£65,000",
+     "value": 65000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-17",
+   "title": "36 Charlotte Street, W1T",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.fleurets.com/filepdfs/LA-323779.PDF": {
+   "first_seen": "2026-12-17",
+   "prices": [
+    {
+     "date": "2026-12-17",
+     "price": "£600,000",
+     "value": 600000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-17",
+   "title": "The Elephants Head, 224 Camden High Street",
+   "area": "primrose-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.loopnet.com/Listing/162-Camden-High-St-London/39372314": {
+   "first_seen": "2026-12-17",
+   "prices": [
+    {
+     "date": "2026-12-17",
+     "price": "£170,000",
+     "value": 170000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-17",
+   "title": "162 Camden High Street, NW1",
+   "area": "primrose-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.onthemarket.com/details/14310409/": {
+   "first_seen": "2026-12-17",
+   "prices": [
+    {
+     "date": "2026-12-17",
+     "price": "£50,000",
+     "value": 50000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-17",
+   "title": "6 Chepstow Road, W2",
+   "area": "notting-hill",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.restaurant-property.co.uk/properties/28-50-4-great-portland-street-london-w1w-8qj": {
+   "first_seen": "2026-12-17",
+   "prices": [
+    {
+     "date": "2026-12-17",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-17",
+   "title": "4 Great Portland Street, W1W",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.rightmove.co.uk/properties/138889337": {
+   "first_seen": "2026-12-17",
+   "prices": [
+    {
+     "date": "2026-12-17",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [
+    "https://www.rightmove.co.uk/properties/136066559"
+   ],
+   "last_direct": "2026-12-17",
+   "title": "The Camden, 65 Crowndale Road, NW1",
+   "area": "primrose-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://agg.uk.com/properties/lonl649": {
+   "first_seen": "2026-12-21",
+   "prices": [
+    {
+     "date": "2026-12-21",
+     "price": "£150,000",
+     "value": 150000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-21",
+   "title": "50 James Street (ex-Homeslice), W1U",
+   "area": "marylebone",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.loopnet.com/Listing/204-Great-Portland-St-London/38667307": {
+   "first_seen": "2026-12-21",
+   "prices": [
+    {
+     "date": "2026-12-21",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-21",
+   "title": "204 Great Portland Street (W1 Place), W1W",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.pearl-coutts.co.uk/commercial-property/shop-to-let/fitzrovia/great-portland-street/w1w-6pf/3862": {
+   "first_seen": "2026-12-21",
+   "prices": [
+    {
+     "date": "2026-12-21",
+     "price": "£50,000",
+     "value": 50000
+    }
+   ],
+   "aliases": [],
+   "last_direct": "2026-12-21",
+   "title": "106 Great Portland Street, W1W",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://agg.uk.com/properties/lonl513": {
+   "first_seen": "2026-12-24",
+   "prices": [
+    {
+     "date": "2026-12-24",
+     "price": "POA",
+     "value": null
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "Corner pub by Portman Square (AG&G ref LONL513), W1H",
+   "area": "marylebone",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://langhamestate.com/properties/ground-floor-basement-6-10-great-portland-street/": {
+   "first_seen": "2026-12-24",
+   "prices": [
+    {
+     "date": "2026-12-24",
+     "price": "£380,000",
+     "value": 380000
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "6–10 Great Portland Street, W1W",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.loopnet.com/Listing/94-Queensway-London/39600818/": {
+   "first_seen": "2026-12-24",
+   "prices": [
+    {
+     "date": "2026-12-24",
+     "price": "£1,650,000+",
+     "value": 1650000
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "94 Queensway, W2",
+   "area": "notting-hill",
+   "status": "sale",
+   "last_seen": "2026-12-24",
+   "removed": null
+  },
+  "https://www.rightmove.co.uk/properties/87926724": {
+   "first_seen": "2026-12-24",
+   "prices": [
+    {
+     "date": "2026-12-24",
+     "price": "£70,000",
+     "value": 70000
+    }
+   ],
+   "aliases": [],
+   "last_direct": null,
+   "title": "59 Great Titchfield Street, W1W",
+   "area": "fitzrovia",
+   "status": "let",
+   "last_seen": "2026-12-24",
+   "removed": null
+  }
+ }
+}
