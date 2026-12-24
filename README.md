@@ -181,6 +181,11 @@ The page script adds these to each card at load time — never write them into t
   page loads (the static numbers in the markup are only a fallback — still keep them right).
 - **Schedule view, CSV export, search and the "Latest refresh" strip** all read the same
   card fields, so consistent wording on the cards is what keeps them clean.
+- **Agent desk** — client requirements with matching, fee estimates at the agent's own
+  rates, a printable client report and an instruction-leads list (price cuts, listings
+  90+ days on the tracker). Requirements, the agent's details and fee rates are stored in
+  the browser. The client report prints each card's `.desc` as written, so keep
+  descriptions factual and fit to hand to a client.
 
 ### Known gone — do not re-add
 
