@@ -220,6 +220,60 @@
     table.schedule { font-size: 10.5px; }
     .card { break-inside: avoid; box-shadow: none; }
   }
+  /* Agent desk: client requirements, fee estimates, reports, leads */
+  .agent-panel {
+    margin: 0 0 20px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .agent-panel > summary { cursor: pointer; padding: 14px 18px; font-size: 14px; font-weight: 650; color: var(--ink); }
+  .agent-panel > summary span { font-weight: 500; color: var(--ink-faint); }
+  .agent-body { padding: 4px 18px 18px; display: grid; gap: 22px 32px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .agent-body h3 { font-size: 14px; font-weight: 700; color: var(--ink); margin: 0 0 4px; }
+  .agent-body .hint { font-size: 12.5px; color: var(--ink-faint); margin: 0 0 10px; line-height: 1.5; }
+  .agent-body .wide { grid-column: 1 / -1; }
+  .agent-form { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 10px; }
+  .agent-form input, .agent-form select {
+    font-family: var(--sans); font-size: 13px; color: var(--ink); padding: 6px 9px; border-radius: 8px;
+    background: var(--surface); border: 1px solid var(--line-strong); min-width: 0;
+  }
+  .agent-form input[type=number] { width: 160px; }
+  .agent-form input:focus-visible, .agent-form select:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+  .agent-form label { font-size: 12.5px; color: var(--ink-soft); display: flex; gap: 6px; align-items: center; }
+  .agent-form fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 4px 12px; flex-basis: 100%; }
+  .agent-form .pct { width: 70px; }
+  .client-chip { display: inline-flex; align-items: stretch; }
+  .client-chip .chip-btn { border-radius: 8px 0 0 8px; }
+  .client-chip .del {
+    font: inherit; font-size: 13px; cursor: pointer; padding: 0 9px; color: var(--ink-faint); background: var(--surface);
+    border: 1px solid var(--line-strong); border-left: 0; border-radius: 0 8px 8px 0;
+  }
+  .client-chip .del:hover { color: var(--amber); }
+  .fee-line { font-size: 13px; color: var(--ink-soft); margin: 10px 0 0; line-height: 1.6; }
+  .fee-line strong { color: var(--ink); }
+  .client-banner {
+    margin: 0 0 20px; padding: 10px 16px; border-radius: var(--radius); font-size: 13.5px;
+    background: var(--accent-wash); color: var(--ink); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline;
+  }
+  .client-banner button { font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; font-weight: 600; }
+
+  /* Client report: an on-screen preview that prints cleanly */
+  #report { display: none; }
+  body.show-report > :not(#report) { display: none !important; }
+  body.show-report #report { display: block; max-width: 820px; margin: 0 auto; padding: 28px 24px 60px; background: #fff; color: #1f2937; }
+  body.show-report { background: #fff; }
+  #report .r-bar { display: flex; gap: 10px; margin-bottom: 24px; }
+  #report h1 { font-size: 24px; font-weight: 700; margin: 0 0 6px; }
+  #report .r-meta { font-size: 13.5px; color: #4b5563; line-height: 1.6; margin: 0 0 4px; }
+  #report .r-item { border-top: 1px solid #cfd6df; padding: 16px 0; break-inside: avoid; }
+  #report .r-item h2 { font-size: 16.5px; font-weight: 650; margin: 0 0 2px; }
+  #report .r-sub { font-size: 12.5px; color: #6b7280; margin: 0 0 8px; }
+  #report .r-facts { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 13.5px; margin: 0 0 8px; }
+  #report .r-facts strong { font-weight: 650; }
+  #report .r-item p { font-size: 13.5px; line-height: 1.55; margin: 0 0 6px; color: #374151; }
+  #report .r-avail { font-size: 12.5px; color: #4b5563; }
+  #report a { color: #1d5fd1; }
+  #report .r-foot { border-top: 1px solid #cfd6df; margin-top: 8px; padding-top: 14px; font-size: 11.5px; color: #6b7280; line-height: 1.5; }
+  @media print { #report .r-bar { display: none; } body.show-report #report { padding: 0; max-width: none; } }
   .left-list { margin: 0; padding: 0; list-style: none; }
   .left-list li {
     display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 7px 0;
@@ -540,6 +594,50 @@
       </select>
     </div>
   </div>
+
+  <details class="agent-panel" id="agent-panel">
+    <summary>Agent desk <span>— client requirements, fee estimates, client reports, instruction leads</span></summary>
+    <div class="agent-body">
+      <section>
+        <h3>Client requirements</h3>
+        <p class="hint">Save what each client is looking for. Pick a client to see only the listings that fit, then send them a report. Stored in this browser.</p>
+        <div class="chips" id="client-list"></div>
+        <form class="agent-form" id="client-form">
+          <input name="name" placeholder="Client name" required aria-label="Client name">
+          <fieldset aria-label="Areas">
+            <label><input type="checkbox" name="area" value="marylebone"> Marylebone</label>
+            <label><input type="checkbox" name="area" value="fitzrovia"> Fitzrovia</label>
+            <label><input type="checkbox" name="area" value="notting-hill"> Notting Hill</label>
+            <label><input type="checkbox" name="area" value="primrose-hill"> Primrose Hill</label>
+          </fieldset>
+          <select name="deal" aria-label="Deal"><option value="all">Sale or let</option><option value="let">To let</option><option value="sale">For sale</option></select>
+          <select name="kind" aria-label="Type"><option value="all">Any type</option><option value="pub">Pubs &amp; bars</option><option value="convertible">Convertible</option></select>
+          <input name="max" type="number" min="0" step="1000" placeholder="Max rent / price £" aria-label="Maximum rent or price in pounds">
+          <input name="minSize" type="number" min="0" step="50" placeholder="Min sq ft" aria-label="Minimum square feet">
+          <input name="maxSize" type="number" min="0" step="50" placeholder="Max sq ft" aria-label="Maximum square feet">
+          <button class="pd-btn" type="submit">Save requirement</button>
+        </form>
+      </section>
+      <section>
+        <h3>Your details and fee rates</h3>
+        <p class="hint">Your name goes on client reports. Fee estimates use your own rates and appear in the schedule and CSV.</p>
+        <form class="agent-form" id="agent-form">
+          <input name="name" placeholder="Your name / firm" aria-label="Your name or firm">
+          <input name="contact" placeholder="Phone or email" aria-label="Your phone or email">
+          <label>Letting fee <input class="pct" name="letPct" type="number" min="0" max="100" step="0.5"> % of first year's rent</label>
+          <label>Sale fee <input class="pct" name="salePct" type="number" min="0" max="100" step="0.25"> % of price</label>
+        </form>
+        <p class="fee-line" id="fee-summary"></p>
+        <div class="agent-form"><button class="pd-btn" type="button" id="client-report">Client report — preview, print or save as PDF</button></div>
+      </section>
+      <section class="wide">
+        <h3>Instruction leads</h3>
+        <p class="hint">Listings where the owner has a reason to talk: slow to move with the current agent, or the asking figure has just been cut. The Off-market signals section further down adds owners who have not listed yet.</p>
+        <ul class="left-list" id="lead-list"></ul>
+      </section>
+    </div>
+  </details>
+  <p class="client-banner" id="client-banner" hidden></p>
 
   <section id="schedule" aria-label="Availability schedule">
     <div class="schedule-head">
@@ -1807,7 +1905,7 @@
   // refresh agent keeps editing plain cards and never has to maintain any of it.
   // Pipeline stages and notes are private to this browser (localStorage).
   (function () {
-    var state = { area: "all", status: "all", kind: "all", show: "active", view: "cards", q: "" };
+    var state = { area: "all", status: "all", kind: "all", show: "active", view: "cards", q: "", client: null };
     var buttons = document.querySelectorAll(".chip-btn");
     var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
     var blocks = Array.prototype.slice.call(document.querySelectorAll(".area-block"));
@@ -1973,6 +2071,7 @@
           (state.status === "all" || card.getAttribute("data-status") === state.status) &&
           (state.kind === "all" || card.ph.kind === state.kind) &&
           words.every(function (w) { return card.ph.text.indexOf(w) >= 0; }) &&
+          fits(card, activeClient()) &&
           (state.show === "passed" ? st === "passed" : state.show === "pipeline" ? st && st !== "passed" : st !== "passed");
         card.style.display = show ? "" : "none";
         if (show) anyVisible = true;
@@ -1985,6 +2084,7 @@
       document.getElementById("n-pipeline").textContent = nPipe ? "(" + nPipe + ")" : "";
       document.getElementById("n-passed").textContent = nPassed ? "(" + nPassed + ")" : "";
       renderSchedule();
+      agentSummary();
       document.dispatchEvent(new Event("pubhunt:filtered"));
     }
     var searchBox = document.getElementById("search-box");
@@ -2015,6 +2115,7 @@
       { key: "value", label: "Price / rent", num: true, get: function (c) { return c.ph.value; } },
       { key: "size", label: "Sq ft", num: true, get: function (c) { return c.ph.size; } },
       { key: "psf", label: "£ / sq ft", num: true, get: function (c) { return c.ph.psf; } },
+      { key: "fee", label: "Est. fee", num: true, get: fee },
       { key: "days", label: "Days tracked", num: true, get: function (c) { return c.ph.first ? daysSince(c.ph.first) : null; } },
       { key: "check", label: "Check", get: function (c) { return ["direct", "search", "weak"].indexOf(c.ph.check); } },
       { key: "stage", label: "My stage", get: function (c) { return stageLabel(c) || null; } },
@@ -2075,6 +2176,7 @@
         tr.appendChild(price);
         tr.appendChild(el("td", "num", p.size ? p.size.toLocaleString("en-GB") : "—"));
         tr.appendChild(el("td", "num", p.psf ? pounds(p.psf) : "—"));
+        tr.appendChild(el("td", "num", fee(card) ? pounds(fee(card)) : "—"));
         tr.appendChild(el("td", "num", p.first ? String(daysSince(p.first)) : "—"));
         tr.appendChild(el("td", { direct: "c-direct", weak: "c-weak" }[p.check] || "", CHECK_LABEL[p.check] || "—"));
         tr.appendChild(el("td", null, stageLabel(card)));
@@ -2097,12 +2199,12 @@
     document.getElementById("print-page").addEventListener("click", function () { window.print(); });
     document.getElementById("export-csv").addEventListener("click", function () {
       function cell(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
-      var rows = [["Address", "Area", "Postcode", "Type", "Deal", "Tenure", "Price / rent", "Terms", "Sq ft", "GBP per sq ft",
+      var rows = [["Address", "Area", "Postcode", "Type", "Deal", "Tenure", "Price / rent", "Terms", "Sq ft", "GBP per sq ft", "Est. fee GBP",
                    "First tracked", "Days tracked", "Check", "Check note", "My stage", "My note", "Source", "Link"]];
       shownCards().forEach(function (c) {
         var p = c.ph;
         rows.push([p.title, AREAS[c.getAttribute("data-area")] || "", c.getAttribute("data-pc") || "", p.type,
-          c.getAttribute("data-status") === "let" ? "To let" : "For sale", p.tenure, p.price, p.terms, p.size, p.psf,
+          c.getAttribute("data-status") === "let" ? "To let" : "For sale", p.tenure, p.price, p.terms, p.size, p.psf, fee(c),
           p.first || "", p.first ? daysSince(p.first) : "", CHECK_LABEL[p.check] || "", p.note, stageLabel(c), entry(p.url).note || "", p.source, p.url]);
       });
       var blob = new Blob(["\ufeff" + rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n")], { type: "text/csv" });
@@ -2112,6 +2214,191 @@
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
     });
+
+    // ---- Agent desk ---------------------------------------------------------
+    // Client requirements, the agent's own details and fee rates live in this
+    // browser only. Fees are estimates at the agent's rates, never a quote.
+    var AGENT_KEY = "pubhunt-agent-v1", desk = { name: "", contact: "", letPct: 10, salePct: 1.5, clients: [] };
+    try {
+      var savedDesk = JSON.parse(localStorage.getItem(AGENT_KEY)) || {};
+      Object.keys(savedDesk).forEach(function (k) { desk[k] = savedDesk[k]; });
+    } catch (e) {}
+    function saveDesk() { try { localStorage.setItem(AGENT_KEY, JSON.stringify(desk)); } catch (e) {} }
+    function activeClient() { return desk.clients.filter(function (c) { return c.id === state.client; })[0] || null; }
+
+    function isRent(card) { return card.getAttribute("data-status") === "let" && /^(\/\s*yr|pa\b|per annum)/i.test(card.ph.terms); }
+    function fee(card) {
+      var v = card.ph.value;
+      if (!v) return null;
+      if (card.getAttribute("data-status") === "let") return isRent(card) ? Math.round(v * desk.letPct / 100) : null;
+      return Math.round(v * desk.salePct / 100);
+    }
+    // Unknowns (POA, no stated size) stay in: the agent decides, the tracker does not hide stock.
+    function fits(card, req) {
+      if (!req) return true;
+      var p = card.ph;
+      return (!req.areas.length || req.areas.indexOf(card.getAttribute("data-area")) >= 0) &&
+        (req.deal === "all" || card.getAttribute("data-status") === req.deal) &&
+        (req.kind === "all" || p.kind === req.kind) &&
+        (!req.max || p.value == null || p.value <= req.max) &&
+        (!req.minSize || p.size == null || p.size >= req.minSize) &&
+        (!req.maxSize || p.size == null || p.size <= req.maxSize);
+    }
+    function brief(req) {
+      var bits = [req.areas.length ? req.areas.map(function (a) { return AREAS[a]; }).join(", ") : "All four areas",
+        { all: "sale or let", let: "to let", sale: "for sale" }[req.deal],
+        { all: "any type", pub: "pubs & bars", convertible: "convertible units" }[req.kind]];
+      if (req.max) bits.push("up to " + pounds(req.max));
+      var lo = req.minSize && req.minSize.toLocaleString("en-GB"), hi = req.maxSize && req.maxSize.toLocaleString("en-GB");
+      if (lo || hi) bits.push((lo && hi ? lo + "–" + hi : lo ? "from " + lo : "up to " + hi) + " sq ft");
+      return bits.join(" · ");
+    }
+
+    var clientList = document.getElementById("client-list"), banner = document.getElementById("client-banner");
+    function renderClients() {
+      clientList.textContent = "";
+      desk.clients.forEach(function (req) {
+        var n = cards.filter(function (c) { return fits(c, req) && entry(c.ph.url).stage !== "passed"; }).length;
+        var wrap = el("span", "client-chip"), pick = el("button", "chip-btn", req.name + " (" + n + ")");
+        pick.type = "button";
+        pick.title = brief(req);
+        pick.setAttribute("aria-pressed", state.client === req.id ? "true" : "false");
+        pick.addEventListener("click", function () { state.client = state.client === req.id ? null : req.id; renderClients(); apply(); });
+        var del = el("button", "del", "✕");
+        del.type = "button";
+        del.setAttribute("aria-label", "Delete requirement for " + req.name);
+        del.addEventListener("click", function () {
+          desk.clients = desk.clients.filter(function (c) { return c.id !== req.id; });
+          if (state.client === req.id) state.client = null;
+          saveDesk(); renderClients(); apply();
+        });
+        wrap.appendChild(pick); wrap.appendChild(del);
+        clientList.appendChild(wrap);
+      });
+      if (!desk.clients.length) clientList.appendChild(el("span", "hint", "No client requirements saved yet."));
+    }
+    document.getElementById("client-form").addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var f = ev.target, num = function (n) { return Math.max(0, parseFloat(f.elements[n].value) || 0); };
+      var req = {
+        id: "c" + Date.now(), name: f.elements.name.value.trim(),
+        areas: Array.prototype.filter.call(f.querySelectorAll("[name=area]"), function (b) { return b.checked; }).map(function (b) { return b.value; }),
+        deal: f.elements.deal.value, kind: f.elements.kind.value, max: num("max"), minSize: num("minSize"), maxSize: num("maxSize")
+      };
+      if (!req.name) return;
+      desk.clients.push(req);
+      state.client = req.id;
+      saveDesk(); f.reset(); renderClients(); apply();
+    });
+    var agentForm = document.getElementById("agent-form");
+    ["name", "contact", "letPct", "salePct"].forEach(function (k) {
+      agentForm.elements[k].value = desk[k];
+      agentForm.elements[k].addEventListener("input", function () {
+        var v = agentForm.elements[k].value;
+        desk[k] = /Pct$/.test(k) ? Math.min(100, Math.max(0, parseFloat(v) || 0)) : v;
+        saveDesk(); apply();
+      });
+    });
+    agentForm.addEventListener("submit", function (ev) { ev.preventDefault(); });
+
+    function agentSummary() {
+      var req = activeClient(), shown = cards.filter(function (c) { return c.style.display !== "none"; });
+      banner.hidden = !req;
+      if (req) {
+        banner.textContent = "";
+        banner.appendChild(el("strong", null, "Matches for " + req.name));
+        banner.appendChild(el("span", null, shown.length + " listing" + (shown.length === 1 ? "" : "s") + " · " + brief(req)));
+        var clear = el("button", null, "Show all listings");
+        clear.type = "button";
+        clear.addEventListener("click", function () { state.client = null; renderClients(); apply(); });
+        banner.appendChild(clear);
+      }
+      var live = cards.filter(function (c) { var st = entry(c.ph.url).stage; return st && st !== "passed"; });
+      var total = live.reduce(function (sum, c) { return sum + (fee(c) || 0); }, 0);
+      var fees = shown.map(fee).filter(Boolean).sort(function (a, b) { return a - b; });
+      var box = document.getElementById("fee-summary");
+      box.textContent = "";
+      box.appendChild(el("strong", null, "Your pipeline: "));
+      box.appendChild(document.createTextNode(live.length + " listing" + (live.length === 1 ? "" : "s") +
+        (total ? " · " + pounds(total) + " in estimated fees if all complete" : "") + ". "));
+      if (fees.length) {
+        box.appendChild(el("strong", null, (req ? req.name + "'s matches: " : "Listings shown: ")));
+        box.appendChild(document.createTextNode("one completed deal is worth " + pounds(fees[0]) +
+          (fees.length > 1 ? " to " + pounds(fees[fees.length - 1]) : "") + " at your rates (" + fees.length + " with a quoted figure)."));
+      }
+    }
+
+    // Leads: owners with a reason to talk. Long on the market, or a fresh price cut.
+    function renderLeads(listings, alias) {
+      var list = document.getElementById("lead-list"), leads = [];
+      cards.forEach(function (card) {
+        var rec = listings[card.ph.url] || listings[alias[card.ph.url]];
+        if (!rec) return;
+        var days = daysSince(rec.first_seen);
+        var pts = (rec.prices || []).filter(function (p) { return p.value != null; });
+        var last = pts[pts.length - 1], prev = pts[pts.length - 2];
+        var cut = prev && last.value < prev.value && daysSince(last.date) <= 60;
+        if (cut) {
+          leads.push({ card: card, rank: 0, days: days, tag: "Price cut",
+            why: "Cut " + Math.round((1 - last.value / prev.value) * 100) + "% to " + pounds(last.value) + " on " + fmt(last.date) + " — a motivated owner" });
+        } else if (days >= 90) {
+          leads.push({ card: card, rank: 1, days: days, tag: "Slow to move",
+            why: nDays(days) + " on the tracker without a deal — open to a new agent or an off-market approach" });
+        }
+      });
+      leads.sort(function (a, b) { return a.rank - b.rank || b.days - a.days; });
+      list.textContent = "";
+      if (!leads.length) { list.appendChild(el("li", null, "No stale or newly reduced listings right now.")); return; }
+      leads.forEach(function (l) {
+        var li = el("li"), open = el("button", null, l.card.ph.title);
+        open.type = "button";
+        open.style.cssText = "font:inherit;font-weight:600;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-align:left";
+        open.addEventListener("click", function () { showCard(l.card); });
+        li.appendChild(el("span", "tag " + (l.rank ? "type" : "exit"), l.tag));
+        li.appendChild(open);
+        li.appendChild(el("span", null, l.why));
+        li.appendChild(el("span", "when", (l.card.ph.source ? "via " + l.card.ph.source : "") + (fee(l.card) ? " · est. fee " + pounds(fee(l.card)) : "")));
+        list.appendChild(li);
+      });
+    }
+
+    // Client report: an on-screen preview of the listings currently shown, ready to print or save as PDF.
+    document.getElementById("client-report").addEventListener("click", function () {
+      var req = activeClient(), box = document.getElementById("report"), list = shownCards();
+      box.textContent = "";
+      var bar = el("div", "r-bar"), print = el("button", "pd-btn", "Print / save as PDF"), back = el("button", "pd-btn", "← Back to tracker");
+      print.type = back.type = "button";
+      print.addEventListener("click", function () { window.print(); });
+      back.addEventListener("click", function () { document.body.classList.remove("show-report"); });
+      bar.appendChild(back); bar.appendChild(print);
+      box.appendChild(bar);
+      box.appendChild(el("h1", null, "Availability report" + (req ? " — " + req.name : "")));
+      var today = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+      box.appendChild(el("p", "r-meta", (desk.name ? "Prepared by " + desk.name + (desk.contact ? " · " + desk.contact : "") + " · " : "") + today));
+      box.appendChild(el("p", "r-meta", (req ? "Requirement: " + brief(req) + ". " : "") + list.length + " propert" + (list.length === 1 ? "y" : "ies") + "."));
+      list.forEach(function (card, i) {
+        var p = card.ph, item = el("div", "r-item");
+        item.appendChild(el("h2", null, (i + 1) + ". " + p.title));
+        item.appendChild(el("p", "r-sub", [card.getAttribute("data-pc"), AREAS[card.getAttribute("data-area")], p.type, deal(card)].filter(Boolean).join(" · ")));
+        var facts = el("div", "r-facts");
+        function fact(label, value) { if (!value) return; var s = el("span"); s.appendChild(el("strong", null, label + ": ")); s.appendChild(document.createTextNode(value)); facts.appendChild(s); }
+        fact(card.getAttribute("data-status") === "let" ? "Rent / terms" : "Price", (p.price || "On application") + (p.terms ? " " + p.terms : ""));
+        fact("Floor area", p.size ? p.size.toLocaleString("en-GB") + " sq ft" : "");
+        fact("Per sq ft", p.psf ? "≈ " + pounds(p.psf) + (card.getAttribute("data-status") === "let" ? " / yr" : "") : "");
+        item.appendChild(facts);
+        var d = card.querySelector(".desc");
+        if (d) item.appendChild(el("p", null, d.textContent.trim()));
+        var avail = el("p", "r-avail", p.check === "direct" ? "Availability confirmed on the marketing agent's listing page." : "Availability to be confirmed with the marketing agent.");
+        if (p.url) { avail.appendChild(document.createTextNode(" Particulars: ")); var a = el("a", null, p.source || "listing"); a.href = p.url; avail.appendChild(a); }
+        item.appendChild(avail);
+        box.appendChild(item);
+      });
+      box.appendChild(el("p", "r-foot", "Details are taken from the marketing agents' published particulars and have not been independently verified. " +
+        "Rents and prices are quoted exclusive of VAT, rates and service charge unless stated. Subject to contract and availability."));
+      document.body.classList.add("show-report");
+      window.scrollTo(0, 0);
+    });
+    renderClients();
 
     // ---- Headline numbers, counted from the cards themselves ---------------
     function renderStats() {
@@ -2248,6 +2535,7 @@
         sort();
         leftList(listings);
         latestChanges(j, listings);
+        renderLeads(listings, alias);
         renderStats();
         renderSchedule();
       })
@@ -2873,5 +3161,6 @@
     });
   })();
 </script>
+<div id="report"></div>
 </body>
 </html>
