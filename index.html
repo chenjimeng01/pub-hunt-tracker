@@ -168,16 +168,10 @@
     padding: 6px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line-strong);
   }
   .search-input:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
-  .changes {
-    display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 12px 0 0;
-    padding: 12px 18px; background: var(--surface); border: 1px solid var(--line);
-    border-radius: var(--radius); box-shadow: var(--shadow); font-size: 13.5px; color: var(--ink-soft);
-  }
-  .changes strong { color: var(--ink); font-weight: 650; }
-  .changes button, .schedule .addr button {
+  .schedule .addr button {
     font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
   }
-  .changes button:hover, .schedule .addr button:hover { text-decoration: underline; }
+  .schedule .addr button:hover { text-decoration: underline; }
   details.chk { font-size: 12.5px; color: var(--ink-faint); }
   details.chk summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); }
   details.chk .v-ok { display: block; margin-top: 4px; }
@@ -274,6 +268,27 @@
   #report a { color: #1d5fd1; }
   #report .r-foot { border-top: 1px solid #cfd6df; margin-top: 8px; padding-top: 14px; font-size: 11.5px; color: #6b7280; line-height: 1.5; }
   @media print { #report .r-bar { display: none; } body.show-report #report { padding: 0; max-width: none; } }
+  /* Today's note: latest and highest-potential listings, first thing on the page */
+  .brief {
+    margin: 26px 0 0; padding: 18px 20px; background: var(--surface); border: 1px solid var(--line);
+    border-left: 4px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  .brief-head { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin-bottom: 8px; }
+  .brief-head h2 { font-size: 18px; font-weight: 700; margin: 0; color: var(--ink); }
+  .brief-head span { font-size: 13px; color: var(--ink-faint); }
+  .brief-note { font-size: 14.5px; line-height: 1.55; color: var(--ink); margin: 0 0 14px; max-width: 90ch; }
+  .brief-cols { display: grid; gap: 18px 32px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .brief h3 { font-size: 13px; font-weight: 700; color: var(--ink-soft); margin: 0 0 6px; text-transform: none; }
+  .brief ul { list-style: none; margin: 0; padding: 0; }
+  .brief li { padding: 8px 0; border-top: 1px solid var(--line); font-size: 13px; color: var(--ink-soft); line-height: 1.5; }
+  .brief li button {
+    font: inherit; font-size: 14px; font-weight: 650; color: var(--ink); background: none; border: 0; padding: 0;
+    cursor: pointer; text-align: left; display: block;
+  }
+  .brief li button:hover { color: var(--accent); text-decoration: underline; }
+  .brief li .why { display: block; color: var(--green); font-weight: 500; }
+  .brief li .age { color: var(--accent); font-weight: 600; }
+  .brief .hint { font-size: 12px; color: var(--ink-faint); margin: 8px 0 0; line-height: 1.5; }
   .left-list { margin: 0; padding: 0; list-style: none; }
   .left-list li {
     display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 7px 0;
@@ -526,6 +541,18 @@
 
 <div class="wrap">
 
+  <section class="brief" id="brief" aria-label="Today's note">
+    <div class="brief-head"><h2>Today's note</h2><span id="brief-date"></span></div>
+    <p class="brief-note" id="refresh-note" data-date="2026-12-24">Six listings were opened and confirmed on their own pages today; of those, The Grafton Arms in Fitzrovia (£200,000 a year) is the only pub that is not an investment sale. Seven listings came off, including 4 Erskine Road, The Golden Lion and The Camden — everything still marked unconfirmed needs a call to the agent before it is relied on.</p>
+    <div class="brief-cols">
+      <div><h3>Latest</h3><ul id="brief-latest"></ul></div>
+      <div>
+        <h3>Highest potential</h3><ul id="brief-top"></ul>
+        <p class="hint">Ranked on: already a pub or bar, availability confirmed on the listing page, new or recently reduced, rent per sq ft against the area, and how complete the details are. Investment sales and unconfirmed listings rank lower.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="stats" aria-label="Summary">
     <div class="stat"><div class="n">53</div><div class="l">Listings tracked</div></div>
     <div class="stat"><div class="n">4</div><div class="l">Target areas covered</div></div>
@@ -533,8 +560,6 @@
     <div class="stat"><div class="n">40</div><div class="l">Convertible (E-class)</div></div>
     <div class="stat"><div class="n">12</div><div class="l">Saved portal searches</div></div>
   </section>
-
-  <section class="changes" id="changes" aria-label="Latest changes" hidden></section>
 
   <div class="controls">
     <div class="filter-group">
@@ -2467,6 +2492,7 @@
       if (prev && last.value !== prev.value) {
         var pct = Math.round(((last.value - prev.value) / prev.value) * 100);
         var cut = last.value < prev.value;
+        if (cut && daysSince(last.date) <= 60) card.ph.cut = -pct;
         box.appendChild(el("span", cut ? "h-cut" : "h-rise",
           (cut ? "Price cut " : "Price up ") + pounds(prev.value) + " → " + pounds(last.value) +
           " (" + (pct > 0 ? "+" : "") + pct + "%) · " + fmt(last.date)));
@@ -2504,21 +2530,71 @@
       document.getElementById("left-section").hidden = false;
     }
 
-    // "Latest refresh" strip: what appeared and what went on the most recent refresh day.
-    function latestChanges(j, listings) {
-      var when = j && j.generated, box = document.getElementById("changes");
-      if (!when) return;
-      var fresh = cards.filter(function (c) { return c.ph.first === when; });
-      var left = Object.keys(listings).filter(function (u) { return listings[u].removed === when && listings[u].first_seen !== when; });
-      box.appendChild(el("strong", null, "Latest refresh · " + fmt(when)));
-      box.appendChild(el("span", null, fresh.length + " new · " + left.length + " left the market"));
-      fresh.forEach(function (c) {
-        var b = el("button", null, c.ph.title);
-        b.type = "button";
-        b.addEventListener("click", function () { showCard(c); });
-        box.appendChild(b);
+    // "Today's note": the newest listings and the highest-potential ones, first on the page.
+    // Potential is a transparent points score; every point shows up as a stated reason.
+    function potential(card, typical) {
+      var p = card.ph, score = 0, why = [];
+      var investment = /investment/i.test(p.type), let_ = card.getAttribute("data-status") === "let";
+      if (p.kind === "pub") { score += 30; why.push("already a pub or bar"); }
+      if (investment) score -= 25;
+      if (p.check === "direct") { score += 20; why.push("availability confirmed on the listing page"); }
+      else if (p.check === "weak") score -= 15;
+      if (p.first && daysSince(p.first) <= 7) { score += 15; why.push("new this week"); }
+      if (p.cut) { score += 10; why.push("price cut " + p.cut + "%"); }
+      var mid = typical[card.getAttribute("data-area") + (let_ ? "|let" : "|sale")];
+      if (p.psf && mid && p.psf <= mid) { score += 10; why.push("≈ " + pounds(p.psf) + " / sq ft, at or below the area's typical " + pounds(mid)); }
+      if (p.value) score += 10;
+      if (p.size) score += 5;
+      if (/ /.test(card.getAttribute("data-pc") || "")) score += 5;
+      return { card: card, score: score, why: why };
+    }
+    function briefItem(card, extra, cls) {
+      var p = card.ph, li = el("li"), open = el("button", null, p.title);
+      open.type = "button";
+      open.addEventListener("click", function () { showCard(card); });
+      li.appendChild(open);
+      li.appendChild(document.createTextNode([AREAS[card.getAttribute("data-area")], p.type, deal(card),
+        (p.price || "POA") + (isRent(card) ? " / yr" : "")].filter(Boolean).join(" · ")));
+      if (extra) li.appendChild(el("span", cls, extra));
+      return li;
+    }
+    function renderBrief(j, listings) {
+      var when = j && j.generated, live = cards.filter(function (c) { return entry(c.ph.url).stage !== "passed"; });
+      var note = document.getElementById("refresh-note");
+      // A hand-written note from an earlier refresh would mislead, so only show today's.
+      note.hidden = !when || note.getAttribute("data-date") !== when;
+      if (when) {
+        var left = Object.keys(listings).filter(function (u) { return listings[u].removed === when && listings[u].first_seen !== when; });
+        var fresh = cards.filter(function (c) { return c.ph.first === when; });
+        document.getElementById("brief-date").textContent = "Refreshed " + fmt(when) + " · " + fresh.length + " new · " + left.length + " left the market";
+      }
+      var latest = live.filter(function (c) { return c.ph.first && daysSince(c.ph.first) <= 7; })
+        .sort(function (a, b) { return a.ph.first < b.ph.first ? 1 : a.ph.first > b.ph.first ? -1 : (b.ph.kind === "pub") - (a.ph.kind === "pub"); })
+        .slice(0, 4);
+      var box = document.getElementById("brief-latest");
+      box.textContent = "";
+      latest.forEach(function (c) {
+        var n = daysSince(c.ph.first);
+        box.appendChild(briefItem(c, " · " + (n ? "listed here " + nDays(n) + " ago" : "new today") +
+          (c.ph.check === "direct" ? "" : " · " + (CHECK_LABEL[c.ph.check] || "").toLowerCase()), "age"));
       });
-      box.hidden = false;
+      if (!latest.length) box.appendChild(el("li", null, when ? "Nothing new in the last 7 days." : "Loading…"));
+
+      var groups = {}, typical = {};
+      live.forEach(function (c) {
+        if (!c.ph.psf) return;
+        var k = c.getAttribute("data-area") + (c.getAttribute("data-status") === "let" ? "|let" : "|sale");
+        (groups[k] = groups[k] || []).push(c.ph.psf);
+      });
+      Object.keys(groups).forEach(function (k) {
+        var g = groups[k].sort(function (a, b) { return a - b; });
+        if (g.length >= 3) typical[k] = g[Math.floor((g.length - 1) / 2)];
+      });
+      var top = live.map(function (c) { return potential(c, typical); })
+        .sort(function (a, b) { return b.score - a.score || a.card.ph.index - b.card.ph.index; }).slice(0, 3);
+      box = document.getElementById("brief-top");
+      box.textContent = "";
+      top.forEach(function (t) { box.appendChild(briefItem(t.card, t.why.join(" · "), "why")); });
     }
 
     fetch("data/history.json")
@@ -2534,7 +2610,7 @@
         });
         sort();
         leftList(listings);
-        latestChanges(j, listings);
+        renderBrief(j, listings);
         renderLeads(listings, alias);
         renderStats();
         renderSchedule();
@@ -2542,6 +2618,7 @@
       .catch(function () {});
 
     renderStats();
+    renderBrief(null, {});
     sort();
     apply();
   })();
