@@ -22,9 +22,9 @@ Trading pubs (orange diamonds) come from `data/pubs.json`, built by
 hygiene rating). Re-run it occasionally to refresh; hand edits in the file survive. Google
 ratings are a planned next stage — see `docs/active-pubs-plan.md`.
 
-## Refresh procedure (automated, Mon & Thu)
+## Refresh procedure (automated, daily)
 
-A scheduled cloud agent refreshes the listings twice a week. The procedure:
+A scheduled cloud agent refreshes the listings every morning. The procedure:
 
 1. **Search** the web for current listings in the four areas — pubs/bars first,
    then convertible Class E units; both for-sale and to-let. Priority sources:
@@ -136,7 +136,81 @@ A scheduled cloud agent refreshes the listings twice a week. The procedure:
    strong lead — flag it prominently. If a register is down or unsearchable,
    skip it and say so; do not guess.
 
-7. **Commit and push** to `main` with message `refresh: <date> — N listings, M new`.
+7. **Rebuild the listing history**: `python3 scripts/build_history.py` (no network, a
+   few seconds). It rewrites `data/history.json` — first-seen dates, price changes,
+   last direct check and departures — which the page shows on every card and in the
+   "Recently left the tracker" section. Commit that file with `index.html`.
+
+8. **Commit and push** to `main` with message `refresh: <date> — N listings, M new`.
+
+### Quality bar — a commercial agent would pay for this
+
+Judge every card as a property professional comparing sites would. A card is complete
+only when it states, from the listing itself (never guessed):
+
+- **Address and full postcode** (`data-pc` — an outcode-only card cannot be mapped,
+  compared or checked properly; resolve it or say in the card why it is confidential).
+- **Deal**: for sale / to let, freehold / leasehold, and for a let the quoted **annual
+  rent** as the headline figure, with any premium in the small print after it — write
+  `/ yr` straight after a rent so the page can work out rent per sq ft.
+- **Floor area** as `<strong>Size:</strong> N sq ft` (total, and which floors).
+- **Use class / licence position** and, for a lease, **term remaining, breaks and reviews**.
+- **Who is marketing it** (agent name in the description or source link label).
+- **One verification line of at most ~25 words** — what was checked, where, when. Run
+  diaries ("eighth run where…") do not belong on the page; put them in the commit message.
+
+Fill gaps on existing cards as you re-verify them, not only on new ones.
+
+### What the page derives from the cards (do not hand-maintain)
+
+The page script adds these to each card at load time — never write them into the markup:
+
+- **Check badge**, read from the first words of the card's `.v-ok` line. Start it with
+  `✓ Listing verified live <date>` **only** when the listing's own detail page was opened
+  this run and showed the property as available. A sighting in search results is
+  `✓ Re-sighted in search <date>` (badge: "Seen in search results only"); anything
+  doubtful starts with `⚠` (badge: "Unconfirmed — ring the agent"). Be strict: a card
+  wrongly marked verified is how 4 Erskine Road stayed on the page after it had gone.
+- **Time on tracker and price moves**, from `data/history.json`. A listing is identified
+  by its `.src-link` URL, so keep the same URL from run to run where possible; if the link
+  must change, keep the `h3` unchanged in that run so the history carries over.
+- **Pipeline stage and notes** (Shortlist / Agent contacted / Viewing booked / Offer in /
+  Passed) — the user's own, stored in their browser, keyed by the same URL.
+- **Trading pubs within ~300 m**, from `data/pubs.json`, for cards with a full postcode.
+- **Headline numbers, area counts and rent per sq ft** are counted from the cards when the
+  page loads (the static numbers in the markup are only a fallback — still keep them right).
+- **Schedule view, CSV export, search and the "Latest refresh" strip** all read the same
+  card fields, so consistent wording on the cards is what keeps them clean.
+
+### Known gone — do not re-add
+
+Listings the user knows have gone even though old agent pages are still indexed. Never
+re-add these from a search sighting; only a freshly opened detail page showing the
+property as newly available overrides this list.
+
+- **4 Erskine Road, NW3 3AJ** (ex-Manna; Pearl & Coutts / CDG Leisure) — taken by another
+  party, reported by the user 24 Dec 2026.
+- **32 Bryanston Street, W1H** (Rightmove 159854345), **The Golden Lion, 88 Royal College
+  Street** (Rightmove 136319153) and **The Camden, 65 Crowndale Road, NW1** (Rightmove
+  138889337) — all three pages returned HTTP 410 "removed by the agent" on 24 Dec 2026.
+- **6 Chepstow Road, W2** (OnTheMarket 14310409) — detail page redirects to the homepage,
+  24 Dec 2026.
+- **14 Charlotte Street, W1T 2LX** (Rightmove 773378649268624) — marked "Under offer",
+  24 Dec 2026. Re-add only if that marker comes off.
+
+### Which sites can be opened directly
+
+The cloud environment allows these listing hosts (checked 24 Dec 2026). Fetch detail pages
+with `curl -L` and a normal browser User-Agent:
+
+- **Open fine:** `www.rightmove.co.uk` (a removed listing returns **HTTP 410**; ignore the
+  "has been removed by the agent" string in the page source, it is in every page — trust
+  the status code and the visible "Under offer / Let agreed" tag next to the price),
+  `www.onthemarket.com` (a dead listing redirects to the homepage), `www.fleurets.com`,
+  `www.pearl-coutts.co.uk`, `www.restaurant-property.co.uk`, `api.postcodes.io`.
+- **Refuse automated requests (403 / bot check):** Zoopla, PrimeLocation, LoopNet, AG&G,
+  RIB; Savills returns an empty page. For cards that link to these, look for a Rightmove
+  or OnTheMarket mirror of the same listing and verify that instead.
 
 ## Off-market signals architecture
 
