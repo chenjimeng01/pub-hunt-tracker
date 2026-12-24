@@ -608,14 +608,14 @@
       </div>
     </div>
     <div class="filter-group">
-      <label class="caption" for="sort-by">Sort</label>
+      <label class="caption" for="sort-by">Sort by</label>
       <select class="sort-select" id="sort-by">
-        <option value="default">Tracker order</option>
-        <option value="newest">Newest on tracker</option>
-        <option value="oldest">Longest on tracker</option>
+        <option value="default">Area (grouped)</option>
+        <option value="newest">Date added: newest first</option>
+        <option value="oldest">Date added: oldest first</option>
         <option value="price-asc">Price: low to high</option>
         <option value="price-desc">Price: high to low</option>
-        <option value="size-desc">Largest first</option>
+        <option value="size-desc">Size: largest first</option>
       </select>
     </div>
   </div>
@@ -695,6 +695,16 @@
   </section>
 
   <div id="listings">
+
+    <!-- ONE LIST ACROSS ALL AREAS — filled by the page script whenever a sort other than "Area" is chosen -->
+    <section class="area-block" id="sorted">
+      <div class="area-head">
+        <h2>All areas</h2>
+        <span class="count" id="sorted-count"></span>
+        <span class="postcode" id="sorted-by"></span>
+      </div>
+      <div class="grid" id="sorted-grid"></div>
+    </section>
 
     <!-- MARYLEBONE -->
     <section class="area-block" data-area="marylebone">
@@ -1983,6 +1993,7 @@
       var v = card.querySelector(".v-ok"), vt = v ? v.textContent.trim() : "";
       card.ph = {
         index: i,
+        home: card.parentNode,
         url: src ? src.getAttribute("href") : "",
         kind: type && /^(pub|bar)/i.test(type.textContent.trim()) ? "pub" : "convertible",
         value: money(headline),
@@ -2018,6 +2029,7 @@
       buildPipe(card);
     });
     blocks.forEach(function (block) {   // area totals always match the cards present
+      if (block.id === "sorted") return;
       var n = block.querySelectorAll(".card").length, c = block.querySelector(".area-head .count");
       if (c) c.textContent = n + " listing" + (n === 1 ? "" : "s");
     });
@@ -2106,6 +2118,8 @@
         block.style.display = visibleCards.length ? "" : "none";
       });
       emptyNote.hidden = anyVisible;
+      var nShown = cards.filter(function (c) { return c.style.display !== "none"; }).length;
+      document.getElementById("sorted-count").textContent = nShown + " listing" + (nShown === 1 ? "" : "s");
       document.getElementById("n-pipeline").textContent = nPipe ? "(" + nPipe + ")" : "";
       document.getElementById("n-passed").textContent = nPassed ? "(" + nPassed + ")" : "";
       renderSchedule();
@@ -2141,7 +2155,7 @@
       { key: "size", label: "Sq ft", num: true, get: function (c) { return c.ph.size; } },
       { key: "psf", label: "£ / sq ft", num: true, get: function (c) { return c.ph.psf; } },
       { key: "fee", label: "Est. fee", num: true, get: fee },
-      { key: "days", label: "Days tracked", num: true, get: function (c) { return c.ph.first ? daysSince(c.ph.first) : null; } },
+      { key: "days", label: "Date added", num: true, get: function (c) { return c.ph.first; } },
       { key: "check", label: "Check", get: function (c) { return ["direct", "search", "weak"].indexOf(c.ph.check); } },
       { key: "stage", label: "My stage", get: function (c) { return stageLabel(c) || null; } },
       { key: "source", label: "Source", get: function (c) { return c.ph.source.toLowerCase(); } }
@@ -2202,7 +2216,9 @@
         tr.appendChild(el("td", "num", p.size ? p.size.toLocaleString("en-GB") : "—"));
         tr.appendChild(el("td", "num", p.psf ? pounds(p.psf) : "—"));
         tr.appendChild(el("td", "num", fee(card) ? pounds(fee(card)) : "—"));
-        tr.appendChild(el("td", "num", p.first ? String(daysSince(p.first)) : "—"));
+        var added = el("td", "num", p.first ? fmt(p.first) : "—");
+        if (p.first) added.appendChild(el("span", "sub", daysSince(p.first) ? nDays(daysSince(p.first)) + " ago" : "today"));
+        tr.appendChild(added);
         tr.appendChild(el("td", { direct: "c-direct", weak: "c-weak" }[p.check] || "", CHECK_LABEL[p.check] || "—"));
         tr.appendChild(el("td", null, stageLabel(card)));
         var src = el("td");
@@ -2462,20 +2478,21 @@
       if (y == null) return asc ? -1 : 1;
       return x < y ? -1 : x > y ? 1 : 0;
     }
+    // "Area" keeps the four area sections. Any other sort puts every card into one
+    // list across all areas, so "newest first" really is newest first.
     function sort() {
-      var by = SORTS[sortSel.value] || SORTS["default"];
-      blocks.forEach(function (block) {
-        var grid = block.querySelector(".grid");
-        if (!grid) return;
-        Array.prototype.slice.call(grid.querySelectorAll(".card"))
-          .sort(function (a, b) { return by(a.ph, b.ph) || a.ph.index - b.ph.index; })
-          .forEach(function (c) { grid.appendChild(c); });
-      });
+      var key = SORTS[sortSel.value] ? sortSel.value : "default", by = SORTS[key];
+      var flat = document.getElementById("sorted-grid");
+      cards.slice()
+        .sort(function (a, b) { return by(a.ph, b.ph) || a.ph.index - b.ph.index; })
+        .forEach(function (c) { (key === "default" ? c.ph.home : flat).appendChild(c); });
+      document.getElementById("sorted-by").textContent = sortSel.options[sortSel.selectedIndex].text;
     }
     try { if (SORTS[localStorage.getItem("pubhunt-sort")]) sortSel.value = localStorage.getItem("pubhunt-sort"); } catch (e) {}
     sortSel.addEventListener("change", function () {
       try { localStorage.setItem("pubhunt-sort", sortSel.value); } catch (e) {}
       sort();
+      apply();
     });
 
     // ---- History (data/history.json) -------------------------------------
@@ -2485,8 +2502,8 @@
       checkChip(card, rec.last_direct);
       var n = daysSince(rec.first_seen);
       box.appendChild(n <= 7
-        ? el("span", "h-new", n ? "New — on tracker " + nDays(n) : "New today")
-        : el("span", null, "On tracker " + nDays(n) + " · since " + fmt(rec.first_seen)));
+        ? el("span", "h-new", n ? "New — added " + fmt(rec.first_seen) : "New — added today")
+        : el("span", null, "Added " + fmt(rec.first_seen) + " · " + nDays(n) + " on tracker"));
       var pts = (rec.prices || []).filter(function (p) { return p.value != null; });
       var last = pts[pts.length - 1], prev = pts[pts.length - 2];
       if (prev && last.value !== prev.value) {
@@ -2609,6 +2626,7 @@
           if (rec && !card.ph.first) historyChips(card, rec);
         });
         sort();
+        apply();
         leftList(listings);
         renderBrief(j, listings);
         renderLeads(listings, alias);
