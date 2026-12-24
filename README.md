@@ -161,6 +161,21 @@ only when it states, from the listing itself (never guessed):
 
 Fill gaps on existing cards as you re-verify them, not only on new ones.
 
+### Design system (do not restyle)
+
+The page follows Apple's interface principles, set once in the `<style>` block:
+
+- **Type** — the system font, sizes in `rem`, tight tracking and leading on large text.
+- **Surfaces** — rounded cards on a grey page, separated by soft shadow, not borders.
+  Colour is kept for meaning (sale, let, confirmed, unconfirmed) and for things you can press.
+- **Toolbar** — search, the filters, view and sort sit in one translucent bar that floats
+  over the listings while you scroll. Filters are segmented controls with a sliding thumb.
+- **Motion** — one critically damped curve (`--spring`); controls answer on the press.
+  Reduced motion, reduced transparency, high contrast and dark mode are all handled.
+
+When refreshing, add or edit cards with the existing classes only. Never add inline
+styles (the one exception is the `New` tag below), new colours, borders or font sizes.
+
 ### Today's note (rewrite every refresh)
 
 The first thing on the page is the "Today's note" block. Its Latest and Highest potential
