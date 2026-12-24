@@ -161,6 +161,19 @@ only when it states, from the listing itself (never guessed):
 
 Fill gaps on existing cards as you re-verify them, not only on new ones.
 
+### Today's note (rewrite every refresh)
+
+The first thing on the page is the "Today's note" block. Its Latest and Highest potential
+lists are built by the page script, but the opening paragraph is yours to write each run:
+
+`<p class="brief-note" id="refresh-note" data-date="YYYY-MM-DD">…</p>`
+
+- Set `data-date` to today's date (the same day `build_history.py` stamps). The page hides
+  a note whose date is not the latest refresh, so a stale note never shows.
+- Two or three sentences, plain and factual: what is new and worth a call today (true pubs
+  and bars first), what came off, and what could not be confirmed. Name the listings.
+- No sales language and nothing you did not verify this run.
+
 ### What the page derives from the cards (do not hand-maintain)
 
 The page script adds these to each card at load time — never write them into the markup:
