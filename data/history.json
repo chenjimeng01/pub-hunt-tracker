@@ -186,7 +186,7 @@
     }
    ],
    "aliases": [],
-   "last_direct": "2026-09-14",
+   "last_direct": "2026-12-24",
    "title": "The Albert, 11 Princess Road",
    "area": "primrose-hill",
    "status": "sale",
@@ -466,7 +466,7 @@
     }
    ],
    "aliases": [],
-   "last_direct": "2026-11-09",
+   "last_direct": "2026-12-24",
    "title": "56 Maple Street, W1T",
    "area": "fitzrovia",
    "status": "let",
@@ -542,7 +542,7 @@
     }
    ],
    "aliases": [],
-   "last_direct": null,
+   "last_direct": "2026-12-24",
    "title": "Charlotte Street (corner site), W1T",
    "area": "fitzrovia",
    "status": "let",
@@ -930,7 +930,8 @@
    "area": "primrose-hill",
    "status": "let",
    "last_seen": "2026-12-24",
-   "removed": null
+   "removed": "2026-12-24",
+   "note": "Rightmove page removed by the agent (HTTP 410), checked 24 Dec"
   },
   "https://www.rightmove.co.uk/properties/146640005": {
    "first_seen": "2026-11-12",
@@ -976,7 +977,7 @@
     }
    ],
    "aliases": [],
-   "last_direct": "2026-11-16",
+   "last_direct": "2026-12-24",
    "title": "The Grafton Arms, 72 Grafton Way, W1T",
    "area": "fitzrovia",
    "status": "let",
@@ -1136,7 +1137,8 @@
    "area": "marylebone",
    "status": "let",
    "last_seen": "2026-12-24",
-   "removed": null
+   "removed": "2026-12-24",
+   "note": "Rightmove page removed by the agent (HTTP 410), checked 24 Dec"
   },
   "https://www.zoopla.co.uk/to-rent/commercial/details/68445434/": {
    "first_seen": "2026-12-07",
@@ -1272,7 +1274,8 @@
    "area": "fitzrovia",
    "status": "let",
    "last_seen": "2026-12-24",
-   "removed": null
+   "removed": "2026-12-24",
+   "note": "Under offer on Rightmove, checked 24 Dec"
   },
   "https://www.zoopla.co.uk/for-sale/commercial/details/71635231": {
    "first_seen": "2026-12-14",
@@ -1391,7 +1394,8 @@
    "area": "notting-hill",
    "status": "let",
    "last_seen": "2026-12-24",
-   "removed": null
+   "removed": "2026-12-24",
+   "note": "OnTheMarket listing gone (redirects to the homepage), checked 24 Dec"
   },
   "https://www.restaurant-property.co.uk/properties/28-50-4-great-portland-street-london-w1w-8qj": {
    "first_seen": "2026-12-17",
@@ -1427,7 +1431,8 @@
    "area": "primrose-hill",
    "status": "sale",
    "last_seen": "2026-12-24",
-   "removed": null
+   "removed": "2026-12-24",
+   "note": "Rightmove page removed by the agent (HTTP 410), checked 24 Dec"
   },
   "https://agg.uk.com/properties/lonl649": {
    "first_seen": "2026-12-21",
@@ -1473,7 +1478,7 @@
     }
    ],
    "aliases": [],
-   "last_direct": "2026-12-21",
+   "last_direct": "2026-12-24",
    "title": "106 Great Portland Street, W1W",
    "area": "fitzrovia",
    "status": "let",
@@ -1541,7 +1546,7 @@
     }
    ],
    "aliases": [],
-   "last_direct": null,
+   "last_direct": "2026-12-24",
    "title": "59 Great Titchfield Street, W1W",
    "area": "fitzrovia",
    "status": "let",
