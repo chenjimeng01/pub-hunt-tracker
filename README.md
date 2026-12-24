@@ -143,7 +143,9 @@ A scheduled cloud agent refreshes the listings every morning. The procedure:
 
 8. **Commit and push** to `main` with message `refresh: <date> — N listings, M new`.
 
-### Quality bar — a commercial agent would pay for this
+### Quality bar — a professional-grade insights tool for the buyer
+
+The reader is the person looking to take a site, not an agent selling one.
 
 Judge every card as a property professional comparing sites would. A card is complete
 only when it states, from the listing itself (never guessed):
@@ -170,6 +172,8 @@ The page follows Apple's interface principles, set once in the `<style>` block:
   Colour is kept for meaning (sale, let, confirmed, unconfirmed) and for things you can press.
 - **Toolbar** — search, the filters, view and sort sit in one translucent bar that floats
   over the listings while you scroll. Filters are segmented controls with a sliding thumb.
+  Sort is its own labelled blue control and is always on screen; on a phone the filters
+  open from a "Filters & view" button rather than scrolling sideways.
 - **Motion** — one critically damped curve (`--spring`); controls answer on the press.
   Reduced motion, reduced transparency, high contrast and dark mode are all handled.
 
@@ -209,11 +213,10 @@ The page script adds these to each card at load time — never write them into t
   page loads (the static numbers in the markup are only a fallback — still keep them right).
 - **Schedule view, CSV export, search and the "Latest refresh" strip** all read the same
   card fields, so consistent wording on the cards is what keeps them clean.
-- **Agent desk** — client requirements with matching, fee estimates at the agent's own
-  rates, a printable client report and an instruction-leads list (price cuts, listings
-  90+ days on the tracker). Requirements, the agent's details and fee rates are stored in
-  the browser. The client report prints each card's `.desc` as written, so keep
-  descriptions factual and fit to hand to a client.
+- **Market insights** — a by-area table (listings on the market, pubs and bars, typical
+  asking rent per sq ft, new this week, how many left recently and how fast) and a
+  "Room to negotiate" list (asking figure cut in the last 60 days, or 90+ days on the
+  tracker). There is no agent desk, fee estimate or client report: do not add them back.
 
 ### Known gone — do not re-add
 
