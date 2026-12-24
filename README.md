@@ -22,9 +22,9 @@ Trading pubs (orange diamonds) come from `data/pubs.json`, built by
 hygiene rating). Re-run it occasionally to refresh; hand edits in the file survive. Google
 ratings are a planned next stage — see `docs/active-pubs-plan.md`.
 
-## Refresh procedure (automated, Mon & Thu)
+## Refresh procedure (automated, daily)
 
-A scheduled cloud agent refreshes the listings twice a week. The procedure:
+A scheduled cloud agent refreshes the listings every morning. The procedure:
 
 1. **Search** the web for current listings in the four areas — pubs/bars first,
    then convertible Class E units; both for-sale and to-let. Priority sources:
@@ -143,6 +143,24 @@ A scheduled cloud agent refreshes the listings twice a week. The procedure:
 
 8. **Commit and push** to `main` with message `refresh: <date> — N listings, M new`.
 
+### Quality bar — a commercial agent would pay for this
+
+Judge every card as a property professional comparing sites would. A card is complete
+only when it states, from the listing itself (never guessed):
+
+- **Address and full postcode** (`data-pc` — an outcode-only card cannot be mapped,
+  compared or checked properly; resolve it or say in the card why it is confidential).
+- **Deal**: for sale / to let, freehold / leasehold, and for a let the quoted **annual
+  rent** as the headline figure, with any premium in the small print after it — write
+  `/ yr` straight after a rent so the page can work out rent per sq ft.
+- **Floor area** as `<strong>Size:</strong> N sq ft` (total, and which floors).
+- **Use class / licence position** and, for a lease, **term remaining, breaks and reviews**.
+- **Who is marketing it** (agent name in the description or source link label).
+- **One verification line of at most ~25 words** — what was checked, where, when. Run
+  diaries ("eighth run where…") do not belong on the page; put them in the commit message.
+
+Fill gaps on existing cards as you re-verify them, not only on new ones.
+
 ### What the page derives from the cards (do not hand-maintain)
 
 The page script adds these to each card at load time — never write them into the markup:
@@ -159,6 +177,10 @@ The page script adds these to each card at load time — never write them into t
 - **Pipeline stage and notes** (Shortlist / Agent contacted / Viewing booked / Offer in /
   Passed) — the user's own, stored in their browser, keyed by the same URL.
 - **Trading pubs within ~300 m**, from `data/pubs.json`, for cards with a full postcode.
+- **Headline numbers, area counts and rent per sq ft** are counted from the cards when the
+  page loads (the static numbers in the markup are only a fallback — still keep them right).
+- **Schedule view, CSV export, search and the "Latest refresh" strip** all read the same
+  card fields, so consistent wording on the cards is what keeps them clean.
 
 ### Known gone — do not re-add
 

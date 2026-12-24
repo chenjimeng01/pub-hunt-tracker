@@ -145,6 +145,10 @@
   /* Listing history, check quality, pipeline (all added by the page script) */
   .hist { display: flex; flex-wrap: wrap; gap: 5px 8px; font-size: 12.5px; color: var(--ink-soft); }
   .hist:empty { display: none; }
+  .hist .h-psf { order: 1; }
+  .hist .h-near { order: 2; }
+  .card-foot { flex-wrap: wrap; justify-content: flex-start; }
+  .card-foot .src-link { margin-right: auto; }
   .hist span { background: var(--surface-2); border-radius: 6px; padding: 2px 8px; }
   .hist .h-new { background: var(--accent-wash); color: var(--accent); font-weight: 600; }
   .hist .h-cut, .hist .h-direct { background: var(--green-wash); color: var(--green); font-weight: 600; }
@@ -159,6 +163,63 @@
   }
   .card[data-stage]:not([data-stage="passed"]) { border-left: 4px solid var(--accent); }
   .card[data-stage="passed"] { opacity: .6; }
+  .search-input {
+    font-family: var(--sans); font-size: 13px; color: var(--ink); min-width: 210px;
+    padding: 6px 10px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line-strong);
+  }
+  .search-input:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: 2px; }
+  .changes {
+    display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: baseline; margin: 12px 0 0;
+    padding: 12px 18px; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow); font-size: 13.5px; color: var(--ink-soft);
+  }
+  .changes strong { color: var(--ink); font-weight: 650; }
+  .changes button, .schedule .addr button {
+    font: inherit; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; text-align: left;
+  }
+  .changes button:hover, .schedule .addr button:hover { text-decoration: underline; }
+  details.chk { font-size: 12.5px; color: var(--ink-faint); }
+  details.chk summary { cursor: pointer; font-weight: 600; color: var(--ink-soft); }
+  details.chk .v-ok { display: block; margin-top: 4px; }
+
+  /* Availability schedule (table view) */
+  body:not(.view-schedule) #schedule { display: none; }
+  body.view-schedule #listings .area-block { display: none !important; }
+  .schedule-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin: 26px 0 14px; }
+  #schedule { margin-bottom: 26px; }
+  .schedule-head h2 { font-size: 20px; font-weight: 700; margin: 0; color: var(--ink); }
+  .schedule-head .count { font-size: 13px; color: var(--ink-faint); margin-right: auto; }
+  .schedule-wrap {
+    overflow-x: auto; background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); box-shadow: var(--shadow);
+  }
+  table.schedule { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .schedule th {
+    text-align: left; white-space: nowrap; padding: 0; background: var(--surface-2);
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .schedule th button {
+    font: inherit; font-weight: 600; color: var(--ink-soft); background: none; border: 0;
+    padding: 9px 12px; cursor: pointer; width: 100%; text-align: inherit;
+  }
+  .schedule th button:hover { color: var(--ink); }
+  .schedule th button:focus-visible { outline: 2px solid var(--accent-soft); outline-offset: -2px; }
+  .schedule td { padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+  .schedule tr:last-child td { border-bottom: 0; }
+  .schedule .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .schedule .addr { min-width: 230px; }
+  .schedule .addr button { color: var(--ink); font-weight: 600; }
+  .schedule .sub { display: block; font-size: 12px; color: var(--ink-faint); }
+  .schedule a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .schedule a:hover { text-decoration: underline; }
+  .schedule .c-direct { color: var(--green); font-weight: 600; white-space: nowrap; }
+  .schedule .c-weak { color: var(--amber); font-weight: 600; white-space: nowrap; }
+  @media print {
+    .controls, .map-section, .searches, .pipe, .pd-btn, .schedule-head button { display: none !important; }
+    .schedule-wrap { overflow: visible; box-shadow: none; }
+    table.schedule { font-size: 10.5px; }
+    .card { break-inside: avoid; box-shadow: none; }
+  }
   .left-list { margin: 0; padding: 0; list-style: none; }
   .left-list li {
     display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding: 7px 0;
@@ -404,7 +465,7 @@
     <div class="meta-block">
       <span>Last refreshed</span>
       <span class="updated">Thu 24 December 2026</span>
-      <span class="cadence"><span class="dot"></span> Auto-refresh · Mon &amp; Thu</span>
+      <span class="cadence"><span class="dot"></span> Auto-refresh · daily</span>
     </div>
   </div>
 </header>
@@ -412,12 +473,14 @@
 <div class="wrap">
 
   <section class="stats" aria-label="Summary">
-    <div class="stat"><div class="n">53</div><div class="l">Verified live listings</div></div>
+    <div class="stat"><div class="n">53</div><div class="l">Listings tracked</div></div>
     <div class="stat"><div class="n">4</div><div class="l">Target areas covered</div></div>
     <div class="stat"><div class="n">13</div><div class="l">True pubs / bars</div></div>
     <div class="stat"><div class="n">40</div><div class="l">Convertible (E-class)</div></div>
     <div class="stat"><div class="n">12</div><div class="l">Saved portal searches</div></div>
   </section>
+
+  <section class="changes" id="changes" aria-label="Latest changes" hidden></section>
 
   <div class="controls">
     <div class="filter-group">
@@ -455,6 +518,17 @@
       </div>
     </div>
     <div class="filter-group">
+      <label class="caption" for="search-box">Search</label>
+      <input class="search-input" id="search-box" type="search" placeholder="Street, postcode, agent…" autocomplete="off">
+    </div>
+    <div class="filter-group">
+      <span class="caption">View</span>
+      <div class="chips" id="view-filters">
+        <button class="chip-btn" data-filter="view" data-value="cards" aria-pressed="true">Cards</button>
+        <button class="chip-btn" data-filter="view" data-value="schedule" aria-pressed="false">Schedule</button>
+      </div>
+    </div>
+    <div class="filter-group">
       <label class="caption" for="sort-by">Sort</label>
       <select class="sort-select" id="sort-by">
         <option value="default">Tracker order</option>
@@ -466,6 +540,21 @@
       </select>
     </div>
   </div>
+
+  <section id="schedule" aria-label="Availability schedule">
+    <div class="schedule-head">
+      <h2>Availability schedule</h2>
+      <span class="count" id="schedule-count"></span>
+      <button class="pd-btn" type="button" id="export-csv">Export CSV</button>
+      <button class="pd-btn" type="button" id="print-page">Print</button>
+    </div>
+    <div class="schedule-wrap">
+      <table class="schedule">
+        <thead><tr id="schedule-cols"></tr></thead>
+        <tbody id="schedule-rows"></tbody>
+      </table>
+    </div>
+  </section>
 
   <section class="map-section" id="map-section" aria-label="Map of listings">
     <div class="map-head">
@@ -1707,7 +1796,7 @@
       <span class="tag type">Use class</span>
     </div>
     <p><strong>How this works:</strong> Listings are gathered from the specialist pub agents and the major commercial portals, filtered to the four target areas, and de-duplicated. "True pub / bar" means already licensed; "convertible" means a Class E (restaurant/retail) unit that could take a licence — flagged because good pub sites in these areas often come to market as restaurants first.</p>
-    <p><strong>Refresh cadence:</strong> Twice weekly (Monday &amp; Thursday). Prices and availability change fast — always confirm the current position with the agent on the source link before acting. POA = price on application.</p>
+    <p><strong>Refresh cadence:</strong> Daily. Prices and availability change fast — always confirm the current position with the agent on the source link before acting. POA = price on application.</p>
   </footer>
 
 </div>
@@ -1718,7 +1807,7 @@
   // refresh agent keeps editing plain cards and never has to maintain any of it.
   // Pipeline stages and notes are private to this browser (localStorage).
   (function () {
-    var state = { area: "all", status: "all", kind: "all", show: "active" };
+    var state = { area: "all", status: "all", kind: "all", show: "active", view: "cards", q: "" };
     var buttons = document.querySelectorAll(".chip-btn");
     var cards = Array.prototype.slice.call(document.querySelectorAll(".card"));
     var blocks = Array.prototype.slice.call(document.querySelectorAll(".area-block"));
@@ -1775,18 +1864,51 @@
         kind: type && /^(pub|bar)/i.test(type.textContent.trim()) ? "pub" : "convertible",
         value: money(headline),
         size: sz ? parseInt(sz[1].replace(/,/g, ""), 10) : null,
+        title: card.querySelector("h3").textContent.trim(),
+        type: type ? type.textContent.trim() : "",
+        tenure: card.querySelector(".tag.freehold") ? "Freehold" : card.querySelector(".tag.leasehold") ? "Leasehold" : "",
+        price: headline.trim(),
+        terms: price && price.querySelector(".per") ? price.querySelector(".per").textContent.trim() : "",
+        source: src ? src.textContent.replace("→", "").trim() : "",
+        note: vt,
+        text: card.textContent.toLowerCase(),
         // direct = the listing page itself was opened; search = only seen in search results.
         check: !vt ? "" : /^✓ (Listing verified|Re-verified live|Direct )/.test(vt) ? "direct" : /^✓/.test(vt) ? "search" : "weak",
         first: null
       };
       if (card.ph.check) card.setAttribute("data-check", card.ph.check);
+      card.ph.psf = perSqFt(card);
+      if (v && specs) {   // the long check note folds away; the badge above carries the verdict
+        var det = el("details", "chk");
+        det.appendChild(el("summary", null, "Check notes"));
+        det.appendChild(v);
+        specs.insertAdjacentElement("afterend", det);
+      }
 
       var hist = el("div", "hist");
       (price || card.querySelector("h3")).insertAdjacentElement("afterend", hist);
       card.ph.hist = hist;
       checkChip(card, null);
+      if (card.ph.psf) {
+        hist.appendChild(el("span", "h-psf", "≈ " + pounds(card.ph.psf) + " / sq ft" + (card.getAttribute("data-status") === "let" ? " / yr" : "")));
+      }
       buildPipe(card);
     });
+    blocks.forEach(function (block) {   // area totals always match the cards present
+      var n = block.querySelectorAll(".card").length, c = block.querySelector(".area-head .count");
+      if (c) c.textContent = n + " listing" + (n === 1 ? "" : "s");
+    });
+
+    // Indicative only: quoted rent (or freehold price) over the stated floor area.
+    // Skipped when the headline figure is a premium or the tenure is unclear.
+    function perSqFt(card) {
+      var p = card.ph, rate = null;
+      if (!p.value || !p.size) return null;
+      if (card.getAttribute("data-status") === "let") {
+        if (/^(\/\s*yr|pa\b|per annum)/i.test(p.terms)) rate = p.value / p.size;
+      } else if (p.tenure === "Freehold" && !/investment/i.test(p.type)) rate = p.value / p.size;
+      return rate && rate >= 5 && rate <= 10000 ? Math.round(rate) : null;
+    }
 
     function checkChip(card, lastDirect) {
       var old = card.ph.hist.querySelector("[data-chip=check]");
@@ -1832,6 +1954,7 @@
       btn.addEventListener("click", function () {
         var dim = btn.getAttribute("data-filter");
         state[dim] = btn.getAttribute("data-value");
+        if (dim === "view") { try { localStorage.setItem("pubhunt-view", state.view); } catch (e) {} }
         document.querySelectorAll('.chip-btn[data-filter="' + dim + '"]').forEach(function (b) {
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
@@ -1841,12 +1964,15 @@
 
     function apply() {
       var anyVisible = false, nPipe = 0, nPassed = 0;
+      var words = state.q.toLowerCase().split(/\s+/).filter(Boolean);
+      document.body.classList.toggle("view-schedule", state.view === "schedule");
       cards.forEach(function (card) {
         var st = entry(card.ph.url).stage || "";
         if (st === "passed") nPassed++; else if (st) nPipe++;
         var show = (state.area === "all" || card.getAttribute("data-area") === state.area) &&
           (state.status === "all" || card.getAttribute("data-status") === state.status) &&
           (state.kind === "all" || card.ph.kind === state.kind) &&
+          words.every(function (w) { return card.ph.text.indexOf(w) >= 0; }) &&
           (state.show === "passed" ? st === "passed" : state.show === "pipeline" ? st && st !== "passed" : st !== "passed");
         card.style.display = show ? "" : "none";
         if (show) anyVisible = true;
@@ -1858,7 +1984,154 @@
       emptyNote.hidden = anyVisible;
       document.getElementById("n-pipeline").textContent = nPipe ? "(" + nPipe + ")" : "";
       document.getElementById("n-passed").textContent = nPassed ? "(" + nPassed + ")" : "";
+      renderSchedule();
       document.dispatchEvent(new Event("pubhunt:filtered"));
+    }
+    var searchBox = document.getElementById("search-box");
+    searchBox.addEventListener("input", function () { state.q = searchBox.value; apply(); });
+    try {
+      if (localStorage.getItem("pubhunt-view") === "schedule") {
+        state.view = "schedule";
+        document.querySelectorAll('.chip-btn[data-filter="view"]').forEach(function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-value") === "schedule" ? "true" : "false");
+        });
+      }
+    } catch (e) {}
+
+    // ---- Schedule (table view of whatever the filters show) ---------------
+    var CHECK_LABEL = { direct: "Page checked", search: "Search only", weak: "Unconfirmed" };
+    function stageLabel(card) {
+      var st = entry(card.ph.url).stage;
+      return st ? STAGES.filter(function (s) { return s[0] === st; })[0][1] : "";
+    }
+    function deal(card) {
+      return (card.getAttribute("data-status") === "let" ? "To let" : "For sale") + (card.ph.tenure ? " · " + card.ph.tenure : "");
+    }
+    var COLS = [
+      { key: "title", label: "Address", get: function (c) { return c.ph.title.toLowerCase(); } },
+      { key: "area", label: "Area", get: function (c) { return AREAS[c.getAttribute("data-area")] || ""; } },
+      { key: "type", label: "Type", get: function (c) { return c.ph.type; } },
+      { key: "deal", label: "Deal", get: deal },
+      { key: "value", label: "Price / rent", num: true, get: function (c) { return c.ph.value; } },
+      { key: "size", label: "Sq ft", num: true, get: function (c) { return c.ph.size; } },
+      { key: "psf", label: "£ / sq ft", num: true, get: function (c) { return c.ph.psf; } },
+      { key: "days", label: "Days tracked", num: true, get: function (c) { return c.ph.first ? daysSince(c.ph.first) : null; } },
+      { key: "check", label: "Check", get: function (c) { return ["direct", "search", "weak"].indexOf(c.ph.check); } },
+      { key: "stage", label: "My stage", get: function (c) { return stageLabel(c) || null; } },
+      { key: "source", label: "Source", get: function (c) { return c.ph.source.toLowerCase(); } }
+    ];
+    var tableSort = { key: null, asc: true };
+    var colRow = document.getElementById("schedule-cols"), rowBox = document.getElementById("schedule-rows");
+    COLS.forEach(function (col) {
+      var th = el("th", col.num ? "num" : ""), b = el("button", null, col.label);
+      b.type = "button";
+      th.setAttribute("scope", "col");
+      b.addEventListener("click", function () {
+        tableSort = { key: col.key, asc: tableSort.key === col.key ? !tableSort.asc : true };
+        renderSchedule();
+      });
+      th.appendChild(b);
+      colRow.appendChild(th);
+      col.th = th;
+    });
+
+    function shownCards() {
+      var list = cards.filter(function (c) { return c.style.display !== "none"; });
+      var col = COLS.filter(function (c) { return c.key === tableSort.key; })[0];
+      if (col) {
+        list.sort(function (a, b) {
+          var x = col.get(a), y = col.get(b);
+          if (x === "" || x === -1) x = null;
+          if (y === "" || y === -1) y = null;
+          if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1;   // blanks last
+          return (x < y ? -1 : x > y ? 1 : 0) * (tableSort.asc ? 1 : -1) || a.ph.index - b.ph.index;
+        });
+      }
+      return list;
+    }
+
+    function renderSchedule() {
+      if (state.view !== "schedule") return;
+      var list = shownCards();
+      COLS.forEach(function (c) {
+        c.th.setAttribute("aria-sort", c.key !== tableSort.key ? "none" : tableSort.asc ? "ascending" : "descending");
+        c.th.firstChild.textContent = c.label + (c.key !== tableSort.key ? "" : tableSort.asc ? " ▲" : " ▼");
+      });
+      rowBox.textContent = "";
+      list.forEach(function (card) {
+        var p = card.ph, tr = el("tr");
+        var addr = el("td", "addr"), open = el("button", null, p.title);
+        open.type = "button";
+        open.title = "Open the full card";
+        open.addEventListener("click", function () { showCard(card); });
+        addr.appendChild(open);
+        addr.appendChild(el("span", "sub", card.getAttribute("data-pc") || ""));
+        tr.appendChild(addr);
+        tr.appendChild(el("td", null, AREAS[card.getAttribute("data-area")] || ""));
+        tr.appendChild(el("td", null, p.type));
+        tr.appendChild(el("td", null, deal(card)));
+        var price = el("td", "num", p.price || "—");
+        if (p.terms) price.appendChild(el("span", "sub", p.terms.length > 34 ? p.terms.slice(0, 32) + "…" : p.terms));
+        tr.appendChild(price);
+        tr.appendChild(el("td", "num", p.size ? p.size.toLocaleString("en-GB") : "—"));
+        tr.appendChild(el("td", "num", p.psf ? pounds(p.psf) : "—"));
+        tr.appendChild(el("td", "num", p.first ? String(daysSince(p.first)) : "—"));
+        tr.appendChild(el("td", { direct: "c-direct", weak: "c-weak" }[p.check] || "", CHECK_LABEL[p.check] || "—"));
+        tr.appendChild(el("td", null, stageLabel(card)));
+        var src = el("td");
+        if (p.url) { var a = el("a", null, p.source || "Listing"); a.href = p.url; a.target = "_blank"; a.rel = "noopener"; src.appendChild(a); }
+        tr.appendChild(src);
+        rowBox.appendChild(tr);
+      });
+      document.getElementById("schedule-count").textContent = list.length + " listing" + (list.length === 1 ? "" : "s") + " shown";
+    }
+
+    function showCard(card) {
+      if (state.view !== "cards") document.querySelector('.chip-btn[data-filter="view"][data-value="cards"]').click();
+      card.scrollIntoView({ behavior: "smooth", block: "center" });
+      card.classList.remove("flash");
+      void card.offsetWidth;
+      card.classList.add("flash");
+    }
+
+    document.getElementById("print-page").addEventListener("click", function () { window.print(); });
+    document.getElementById("export-csv").addEventListener("click", function () {
+      function cell(v) { v = v == null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }
+      var rows = [["Address", "Area", "Postcode", "Type", "Deal", "Tenure", "Price / rent", "Terms", "Sq ft", "GBP per sq ft",
+                   "First tracked", "Days tracked", "Check", "Check note", "My stage", "My note", "Source", "Link"]];
+      shownCards().forEach(function (c) {
+        var p = c.ph;
+        rows.push([p.title, AREAS[c.getAttribute("data-area")] || "", c.getAttribute("data-pc") || "", p.type,
+          c.getAttribute("data-status") === "let" ? "To let" : "For sale", p.tenure, p.price, p.terms, p.size, p.psf,
+          p.first || "", p.first ? daysSince(p.first) : "", CHECK_LABEL[p.check] || "", p.note, stageLabel(c), entry(p.url).note || "", p.source, p.url]);
+      });
+      var blob = new Blob(["\ufeff" + rows.map(function (r) { return r.map(cell).join(","); }).join("\r\n")], { type: "text/csv" });
+      var a = el("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "pub-hunt-schedule-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+    });
+
+    // ---- Headline numbers, counted from the cards themselves ---------------
+    function renderStats() {
+      var box = document.querySelector(".stats");
+      if (!box) return;
+      function count(fn) { return cards.filter(fn).length; }
+      var stats = [
+        [cards.length, "Listings tracked"],
+        [count(function (c) { return c.ph.check === "direct"; }), "Checked on the listing page"],
+        [count(function (c) { return c.ph.first && daysSince(c.ph.first) <= 7; }), "New in the last 7 days"],
+        [count(function (c) { return c.ph.kind === "pub"; }), "Pubs & bars"],
+        [count(function (c) { return c.ph.kind !== "pub"; }), "Convertible units"]
+      ];
+      box.textContent = "";
+      stats.forEach(function (s) {
+        var d = el("div", "stat");
+        d.appendChild(el("div", "n", String(s[0])));
+        d.appendChild(el("div", "l", s[1]));
+        box.appendChild(d);
+      });
     }
 
     // ---- Sorting (within each area) --------------------------------------
@@ -1944,6 +2217,23 @@
       document.getElementById("left-section").hidden = false;
     }
 
+    // "Latest refresh" strip: what appeared and what went on the most recent refresh day.
+    function latestChanges(j, listings) {
+      var when = j && j.generated, box = document.getElementById("changes");
+      if (!when) return;
+      var fresh = cards.filter(function (c) { return c.ph.first === when; });
+      var left = Object.keys(listings).filter(function (u) { return listings[u].removed === when && listings[u].first_seen !== when; });
+      box.appendChild(el("strong", null, "Latest refresh · " + fmt(when)));
+      box.appendChild(el("span", null, fresh.length + " new · " + left.length + " left the market"));
+      fresh.forEach(function (c) {
+        var b = el("button", null, c.ph.title);
+        b.type = "button";
+        b.addEventListener("click", function () { showCard(c); });
+        box.appendChild(b);
+      });
+      box.hidden = false;
+    }
+
     fetch("data/history.json")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (j) {
@@ -1957,9 +2247,13 @@
         });
         sort();
         leftList(listings);
+        latestChanges(j, listings);
+        renderStats();
+        renderSchedule();
       })
       .catch(function () {});
 
+    renderStats();
     sort();
     apply();
   })();
@@ -2531,6 +2825,7 @@
         if (!loc || loc.approx || !box) return;
         var near = pubs.filter(function (p) { return p.lat != null && metres(loc.ll, [p.lat, p.lng]) <= RADIUS; });
         var chip = document.createElement("span");
+        chip.className = "h-near";
         chip.textContent = near.length + " trading pub" + (near.length === 1 ? "" : "s") + " within ~" + RADIUS + " m";
         chip.title = near.map(function (p) { return p.name; }).slice(0, 12).join(", ");
         box.appendChild(chip);
