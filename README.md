@@ -248,6 +248,20 @@ property as newly available overrides this list.
   24 Dec 2026.
 - **14 Charlotte Street, W1T 2LX** (Rightmove 773378649268624) — marked "Under offer",
   24 Dec 2026. Re-add only if that marker comes off.
+- **59 Great Titchfield Street, W1W 7PW** — LDG's Rightmove listing 736625936780241 is
+  marked "Under offer" (25 Dec 2026), although a second Rightmove page for the same unit
+  (87926724) still reads "Available". Re-add only if the marker comes off.
+- **Savills withdrawals, 25 Dec 2026** — each detail URL now redirects to a search page
+  with `?IsRemoved=yes`: 68–69 Welbeck Street (gb1134l144644), 9–10 Market Place
+  (gb1134l198864), 36 Charlotte Street (gb1134l236600), 12 Blenheim Crescent
+  (gb1134s204946), 2 Notting Hill Gate (gb1134l205231), 56 Westbourne Grove
+  (gb1134l304627). The Albert (gb0456s336856) redirects the same way but its Rightmove
+  page 169464764 is still up — the card stays, flagged, until Savills is rung.
+- **The Old Grey, 28 Maple Street** (Rightmove 146640005 — "couldn't find the property"),
+  **1 Denbigh Road** (Zoopla 71778442), **Notting Hill Gate investment** (Zoopla/
+  PrimeLocation 73396289), **22 Pembridge Road** (Zoopla 71635231) and **105 Parkway**
+  (Zoopla 68445434) — all redirect to a search page, 25 Dec 2026. **The Elephants Head**
+  (Fleurets LA-323779) — particulars no longer served, 25 Dec 2026.
 
 ### Which sites can be opened directly
 
@@ -259,9 +273,30 @@ with `curl -L` and a normal browser User-Agent:
   the status code and the visible "Under offer / Let agreed" tag next to the price),
   `www.onthemarket.com` (a dead listing redirects to the homepage), `www.fleurets.com`,
   `www.pearl-coutts.co.uk`, `www.restaurant-property.co.uk`, `api.postcodes.io`.
-- **Refuse automated requests (403 / bot check):** Zoopla, PrimeLocation, LoopNet, AG&G,
-  RIB; Savills returns an empty page. For cards that link to these, look for a Rightmove
-  or OnTheMarket mirror of the same listing and verify that instead.
+- **Refuse automated requests (403 / bot check):** PrimeLocation, LoopNet, AG&G, RIB, and
+  Zoopla by `curl`. For cards that link to these, look for a Rightmove, Zoopla or
+  OnTheMarket mirror of the same listing and verify that instead.
+
+What worked on 25 Dec 2026 (use these before falling back to web search):
+
+- **Zoopla opens through the WebFetch tool** (not `curl`). A dead listing silently
+  redirects to an area search page, so ask whether the page is a single listing. A
+  PrimeLocation listing has a Zoopla twin with the same numeric ID. Hospitality searches:
+  `zoopla.co.uk/{for-sale|to-rent}/commercial/hospitality/<area>/` — read the IDs off them,
+  then open each detail page. Detail pages carry latitude/longitude for the postcode.
+- **Savills** (`search.savills.com/property-detail/<id>`) opens with `curl`: a live listing
+  returns its own page; a withdrawn one redirects to `…?IsRemoved=yes`. London stock:
+  `/list/commercial/property-{for-sale|to-let}/leisure/england/london` (`__NEXT_DATA__`).
+- **Rightmove search** by outcode: `/commercial-property-{to-let|for-sale}/<OUTCODE>.html?page=N`
+  — listings are in `window.__staticRouterHydrationData` (status `UNDER_OFFER` shows here).
+  The lists are incomplete, so absence proves nothing. A dead detail page can also return
+  HTTP 200 with "we couldn't find the commercial property".
+- **OnTheMarket search**: `/{for-sale|to-rent}/commercial/property/<outcode>/` (`__NEXT_DATA__`).
+  It carries part of LoopNet's stock with the LoopNet ID, but its detail pages redirect to
+  LoopNet (blocked) — a hit there is a search sighting, not a page check.
+- **Fleurets**: a live listing's `/filepdfs/LA-NNNNNN.PDF` returns 200; a withdrawn one 406.
+- Not reachable at all (network policy): Stonegate, JLL, Langham Estate, Portman Estate,
+  Medway & Law, Proplist, Sotheby's, CDG Leisure, Davis Coffer Lyons.
 
 ## Off-market signals architecture
 
