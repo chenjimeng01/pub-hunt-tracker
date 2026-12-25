@@ -144,7 +144,7 @@ def main():
     listings = merge(stored, replay(snaps), snaps[0][0])
     doc = {
         "schema": 1,
-        "generated": snaps[-1][0],
+        "generated": max(date.today().isoformat(), snaps[-1][0]),   # a refresh that changed nothing is still today's refresh
         "note": "Built by scripts/build_history.py from the git history of index.html. "
                 "Dates are when the tracker first/last showed a listing, not when the agent listed it.",
         "listings": dict(sorted(listings.items(), key=lambda kv: (kv[1]["first_seen"], kv[0]))),

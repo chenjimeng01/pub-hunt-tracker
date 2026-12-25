@@ -90,7 +90,7 @@
   button, summary, select, .chip-btn, .pd-btn, .src-link, label { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
   .chip-btn, .pd-btn { transition: transform .35s var(--spring), background-color .2s ease, color .2s ease, opacity .2s ease; }
   .chip-btn:active, .pd-btn:not(:disabled):active:active { transform: scale(.96); transition-duration: .1s; }
-  :focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  :focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
 
   /* Header: a large title sitting on the page, not a separate band */
   header.masthead { background: transparent; }
@@ -122,7 +122,7 @@
   .brief-head h2 { font-size: 1.625rem; font-weight: 700; line-height: 1.14; letter-spacing: -.02em; }
   .brief-head span { font-size: .8125rem; color: var(--ink-faint); font-variant-numeric: tabular-nums; }
   .brief-note { font-size: 1.0625rem; line-height: 1.47; letter-spacing: -.008em; color: var(--ink); margin: 0 0 22px; max-width: 78ch; text-wrap: pretty; }
-  .brief-cols { display: grid; gap: 22px 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); align-items: start; }
+  .brief-cols { display: grid; gap: 22px 24px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); align-items: start; }
   .brief h3 { font-size: .8125rem; font-weight: 600; letter-spacing: .01em; color: var(--ink-faint); margin: 0 0 8px 14px; }
   .brief ul { list-style: none; margin: 0; padding: 0; background: var(--surface-2); border-radius: 14px; overflow: hidden; counter-reset: rank; }
   .brief li {
@@ -140,7 +140,7 @@
   }
   .brief li button::after { content: ""; position: absolute; inset: 0; }   /* the whole row is the target */
   .brief li button:focus-visible { outline: none; }
-  .brief li:has(button:focus-visible) { box-shadow: inset 0 0 0 3px var(--ring); border-radius: 14px; }
+  .brief li:has(button:focus-visible) { outline: 3px solid var(--accent-soft); outline-offset: -3px; border-radius: 14px; }
   .brief li:has(button:active) { background: var(--fill); transition-duration: 0s; }
   @media (hover: hover) { .brief li:has(button):hover { background: var(--fill); } }
   #brief-top li { padding-left: 46px; counter-increment: rank; }
@@ -175,10 +175,10 @@
   }
   .controls.is-stuck { box-shadow: var(--shadow-float); }   /* depth only where it overlaps content */
   .bar-filters { display: contents; }
+  .filters-toggle, .filters-done { display: none; }
   .filter-group { position: relative; display: flex; align-items: center; min-width: 0; }
-  .filter-group.search { flex: 1 1 220px; order: 1; }
-  .filter-group.late { order: 2; }
-  .filter-group.sort { order: 3; gap: 0; padding-left: 12px; background: var(--accent-wash); border-radius: var(--radius-s); }
+  .filter-group.search { flex: 1 1 290px; }
+  .filter-group.sort { gap: 0; padding-left: 12px; background: var(--accent-wash); border-radius: var(--radius-s); }
   .sort-label { display: inline-flex; align-items: center; gap: 6px; font-size: .8125rem; font-weight: 600; color: var(--accent); white-space: nowrap; cursor: pointer; }
   .sort-label::before {
     content: ""; width: 15px; height: 15px; background: currentColor;
@@ -186,7 +186,6 @@
     mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 13V3M4.5 3 2 5.5M4.5 3 7 5.5M11.5 3v10M11.5 13 9 10.5M11.5 13l2.5-2.5'/%3E%3C/svg%3E") center / contain no-repeat;
   }
   .filter-group.sort .sort-select { background-color: transparent; color: var(--accent); font-weight: 600; padding-left: 8px; }
-  .filters-toggle { display: none; }
   .caption { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -207,7 +206,7 @@
   .seg .chip-btn[aria-pressed="true"] { background: none; color: var(--ink); font-weight: 500; }
   .seg:not(.has-thumb) .chip-btn[aria-pressed="true"] { background: var(--thumb); box-shadow: 0 1px 3px rgba(0,0,0,.14); }
   @media (hover: hover) { .seg .chip-btn[aria-pressed="false"]:hover { color: var(--ink); } }
-  .chip-btn .n { color: var(--ink-faint); font-variant-numeric: tabular-nums; }
+  .chip-btn .n { color: var(--ink-soft); font-variant-numeric: tabular-nums; }
   .chip-btn .n:empty { display: none; }
 
   .search-input, .sort-select, .pipe select, .pipe textarea {
@@ -220,16 +219,22 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%238e8e93' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='6.8' cy='6.8' r='4.6'/%3E%3Cpath d='m10.4 10.4 3.6 3.6'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: 11px center; background-size: 15px;
   }
-  .search-input::placeholder, .pipe textarea::placeholder { color: var(--ink-faint); opacity: 1; }
+  .search-input::placeholder, .pipe textarea::placeholder { color: var(--ink-soft); opacity: 1; }
   .sort-select, .pipe select {
     cursor: pointer; font-weight: 500; padding-right: 30px;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' fill='none' stroke='%238e8e93' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3 4.5 3 3 3-3'/%3E%3C/svg%3E");
     background-repeat: no-repeat; background-position: right 10px center; background-size: 12px;
   }
   select option { color: #1d1d1f; background: #fff; }
+  .pipe select { font-size: .8125rem; min-height: 2rem; }
   @media (pointer: coarse) {
     .search-input, .sort-select, .pipe select, .pipe textarea { font-size: 1rem; min-height: 2.5rem; }
     .chip-btn { min-height: 2.25rem; }
+    /* Small text links still get a finger-sized target */
+    .src-link, .map-toggle, .insights td button, .left-list button, .schedule .addr button { min-height: 2rem; }
+    details.chk summary, .insights details.more summary { padding-top: 8px; padding-bottom: 8px; }
+    .schedule a { display: inline-block; padding: 8px 0; }
+    .map-pop .pop-actions a, .map-pop .pop-actions button { padding-top: 7px; padding-bottom: 7px; }
   }
 
   /* Listing history, check quality, pipeline (all added by the page script) */
@@ -243,7 +248,6 @@
   .hist .h-rise, .hist .h-weak { background: var(--amber-wash); color: var(--amber); font-weight: 600; }
   .card[data-check="weak"] .v-ok, .card[data-check="search"] .v-ok { color: var(--ink-faint); }
   .pipe { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-  .pipe select { font-size: .8125rem; min-height: 2rem; }
   .pipe textarea { flex-basis: 100%; min-height: 62px; resize: vertical; padding: 9px 12px; line-height: 1.4; }
   .card[data-stage]:not([data-stage="passed"]) { box-shadow: inset 0 0 0 1.5px var(--accent), var(--shadow); }
   .card[data-stage="passed"] { opacity: .55; }
@@ -265,38 +269,36 @@
   .schedule th { text-align: left; white-space: nowrap; padding: 0; border-bottom: 1px solid var(--line); }
   .schedule th button {
     font: inherit; font-size: .75rem; font-weight: 600; letter-spacing: .01em; color: var(--ink-faint); background: none; border: 0;
-    padding: 12px 14px 10px; cursor: pointer; width: 100%; text-align: inherit;
+    padding: 12px 10px 10px; cursor: pointer; width: 100%; text-align: inherit;
   }
   .schedule th button:hover { color: var(--ink); }
   .schedule th button:focus-visible { outline-offset: -3px; border-radius: 8px; }
-  .schedule td { padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
+  .schedule td { padding: 11px 10px; border-bottom: 1px solid var(--line); vertical-align: top; color: var(--ink-soft); }
   .schedule tr:last-child td { border-bottom: 0; }
   @media (hover: hover) { .schedule tbody tr:hover td { background: var(--surface-2); } }
   .schedule .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .schedule .addr { min-width: 230px; }
+  .schedule .addr { min-width: 190px; }
+  .schedule th:first-child button, .schedule td:first-child { padding-left: 16px; }
+  .schedule th:last-child button, .schedule td:last-child { padding-right: 16px; }
   .schedule .sub { display: block; font-size: .75rem; color: var(--ink-faint); max-width: none; margin: 0; line-height: 1.4; letter-spacing: .005em; }
-  .schedule a { color: var(--accent); text-decoration: none; white-space: nowrap; }
+  .schedule .sub.terms { white-space: normal; min-width: 13ch; }   /* long terms wrap rather than widen the table */
+  .schedule a { color: var(--accent); text-decoration: none; }
   .schedule a:hover { text-decoration: underline; }
   .schedule .c-direct { color: var(--green); font-weight: 600; white-space: nowrap; }
   .schedule .c-weak { color: var(--amber); font-weight: 600; white-space: nowrap; }
-  @media print {
-    .controls, .map-section, .searches, .pipe, .pd-btn, .schedule-head button { display: none !important; }
-    .schedule-wrap { overflow: visible; box-shadow: none; }
-    table.schedule { font-size: 10.5px; }
-    .card { break-inside: avoid; box-shadow: none; border: 1px solid #cfd6df; animation: none; }
-    .brief, .stats, .insights { box-shadow: none; border: 1px solid #cfd6df; }
-  }
 
   /* Market insights: what the listings and their history say, for the buyer */
   .insights { margin: 16px 0 0; padding: 26px 28px 24px; background: var(--surface); border-radius: var(--radius-l); box-shadow: var(--shadow); }
   .insights-head { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin-bottom: 14px; }
   .insights-head span { font-size: .8125rem; color: var(--ink-faint); }
   .insights h3 { font-size: .8125rem; font-weight: 600; letter-spacing: .01em; color: var(--ink-faint); margin: 22px 0 2px; }
-  .insights-table { overflow-x: auto; }
+  .insights-table { overflow-x: auto; margin: 0 -6px; padding: 0 6px; }
   .insights table { width: 100%; border-collapse: collapse; font-size: .875rem; font-variant-numeric: tabular-nums; }
-  .insights th { text-align: left; font-size: .75rem; font-weight: 600; letter-spacing: .005em; color: var(--ink-faint); padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  .insights th { text-align: left; font-size: .75rem; font-weight: 600; letter-spacing: .005em; color: var(--ink-faint); padding: 8px 16px 8px 0; border-bottom: 1px solid var(--line); vertical-align: bottom; line-height: 1.3; }
   .insights td { padding: 11px 16px 11px 0; border-bottom: 1px solid var(--line); color: var(--ink); white-space: nowrap; }
   .insights th:last-child, .insights td:last-child { padding-right: 0; }
+  .insights th.num { min-width: 5.5rem; }
+  .insights th:first-child, .insights td:first-child { position: sticky; left: 0; z-index: 1; background: var(--surface); }   /* area names stay put when the table scrolls sideways */
   .insights .num { text-align: right; }
   .insights tr.total td { border-bottom: 0; font-weight: 600; }
   .insights td button { font: inherit; font-weight: 600; color: var(--accent); background: none; border: 0; padding: 0; cursor: pointer; }
@@ -371,7 +373,7 @@
   /* Off-market signals */
   .sig-loading, .sig-none { color: var(--ink-faint); font-size: .8125rem; }
   .sig-area { margin-top: 18px; }
-  .sig-area h4, .search-col h4 { font-size: .8125rem; font-weight: 600; letter-spacing: .01em; color: var(--ink-faint); margin: 0 0 6px; }
+  .sig-area h4, h4.sig-area, .search-col h4 { font-size: .8125rem; font-weight: 600; letter-spacing: .01em; color: var(--ink-faint); margin: 0 0 6px; }
   .sig-row { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--ink-soft); }
   .sig-row .tag { flex-shrink: 0; }
   .sig-row a { color: var(--accent); text-decoration: none; }
@@ -483,12 +485,17 @@
     }
     .filters-toggle:active { transform: scale(.96); transition-duration: .1s; }
     .filters-toggle[aria-expanded="true"] { background: var(--ink); color: var(--surface); }
-    .filters-toggle .n { min-width: 1.25rem; padding: 1px 6px; border-radius: 999px; background: var(--accent-soft); color: #fff; font-size: .75rem; font-variant-numeric: tabular-nums; text-align: center; }
+    .filters-toggle .n { min-width: 1.25rem; padding: 1px 6px; border-radius: 999px; background: var(--accent); color: var(--surface); font-size: .75rem; font-variant-numeric: tabular-nums; text-align: center; }
     .filters-toggle .n:empty { display: none; }
     .filter-group.sort { order: 0; flex: 1 1 0; }
     .filter-group.sort .sort-select { flex: 1; width: 100%; }
     .bar-filters { display: none; order: 1; flex: 1 1 100%; flex-direction: column; gap: 10px; padding: 4px 0 2px; max-height: 62vh; overflow-y: auto; animation: panel-in .35s var(--spring) backwards; }
     .controls.filters-open .bar-filters { display: flex; }
+    .filters-done {
+      display: block; min-height: 2.5rem; margin-top: 2px; border: 0; border-radius: var(--radius-s); background: var(--accent); color: var(--surface);
+      font: inherit; font-size: .9375rem; font-weight: 600; cursor: pointer; transition: transform .35s var(--spring), opacity .2s ease;
+    }
+    .filters-done:active { transform: scale(.98); transition-duration: .1s; }
     .bar-filters .filter-group { flex-direction: column; align-items: stretch; gap: 4px; order: 0; }
     .bar-filters .caption { position: static; width: auto; height: auto; overflow: visible; clip-path: none; font-size: .75rem; font-weight: 600; letter-spacing: .005em; color: var(--ink-faint); padding-left: 4px; }
     .bar-filters .seg { flex-wrap: wrap; }
@@ -497,6 +504,15 @@
     .card { padding: 18px; }
     .map-section, .searches { padding: 18px 16px; }
     #map { height: 340px; }
+  }
+
+  /* Narrow phones: a shorter Filters label, then the Sort icon alone, so the chosen order always fits */
+  @media (max-width: 379px) { .filters-toggle .fv { display: none; } }
+  @media (max-width: 339px) { .sort-label { font-size: 0; gap: 0; } }
+  /* A short window (a phone on its side): the bar scrolls with the page instead of covering it */
+  @media (max-height: 520px) {
+    .controls { position: static; }
+    .card, .area-block, #schedule, .map-section, .insights, .searches, #listings { scroll-margin-top: 14px; }
   }
 
   /* Reader preferences */
@@ -516,6 +532,25 @@
     .controls { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--ink-soft); }
     .card, .brief, .stats, .insights, .searches, .map-section, .schedule-wrap { outline: 1px solid var(--ink-soft); }
     .seg-thumb { outline: 1px solid var(--ink); }
+  }
+  @media (forced-colors: active) {
+    .seg-thumb { outline: 2px solid Highlight; outline-offset: -2px; }
+  }
+
+  /* Paper: the schedule and the insights, without the controls */
+  @media print {
+    @page { size: A4 landscape; margin: 10mm; }
+    .controls, .map-section, .searches, .pipe, .pd-btn, .schedule-head button { display: none !important; }
+    .schedule-wrap { overflow: visible; box-shadow: none; }
+    table.schedule { font-size: 10.5px; }
+    .schedule th, .schedule .num, .schedule .c-direct, .schedule .c-weak { white-space: normal; }
+    .schedule .addr, .schedule .sub.terms { min-width: 0; }
+    .schedule td, .schedule th button, .schedule th:first-child button, .schedule td:first-child, .schedule th:last-child button, .schedule td:last-child { padding: 6px 5px; }
+    .insights-table { overflow: visible; }
+    .insights th, .insights td { white-space: normal; }
+    .insights th:first-child, .insights td:first-child { position: static; }
+    .card { break-inside: avoid; box-shadow: none; border: 1px solid #cfd6df; animation: none; }
+    .brief, .stats, .insights { box-shadow: none; border: 1px solid #cfd6df; }
   }
 </style>
 </head>
@@ -552,10 +587,10 @@
 
   <section class="stats" aria-label="Summary">
     <div class="stat"><div class="n">53</div><div class="l">Listings tracked</div></div>
-    <div class="stat"><div class="n">4</div><div class="l">Target areas covered</div></div>
-    <div class="stat"><div class="n">13</div><div class="l">True pubs / bars</div></div>
-    <div class="stat"><div class="n">40</div><div class="l">Convertible (E-class)</div></div>
-    <div class="stat"><div class="n">12</div><div class="l">Saved portal searches</div></div>
+    <div class="stat"><div class="n">6</div><div class="l">Checked on the listing page</div></div>
+    <div class="stat"><div class="n">13</div><div class="l">New in the last 7 days</div></div>
+    <div class="stat"><div class="n">13</div><div class="l">Pubs &amp; bars</div></div>
+    <div class="stat"><div class="n">40</div><div class="l">Convertible units</div></div>
   </section>
 
   <section class="insights" id="insights" aria-label="Market insights" hidden>
@@ -563,35 +598,35 @@
     <div class="insights-table">
       <table>
         <thead><tr>
-          <th>Area</th><th class="num">On the market</th><th class="num">Pubs &amp; bars</th><th class="num">Typical asking rent / sq ft</th>
-          <th class="num">New this week</th><th class="num" id="insight-left-h">Left recently</th><th class="num">Typically gone within</th>
+          <th>Area</th><th class="num">Listings tracked</th><th class="num">Pubs &amp; bars</th><th class="num">Typical asking rent / sq ft</th>
+          <th class="num">New this week</th><th class="num" id="insight-left-h">Left recently</th><th class="num">Of those that left, half went within</th>
         </tr></thead>
         <tbody id="insight-areas"></tbody>
       </table>
     </div>
     <p class="hint" id="insight-basis"></p>
     <h3>Room to negotiate</h3>
-    <p class="hint">Listings where the asking figure has just been cut, or that have sat for three months or more. Worth testing on price or terms.</p>
+    <p class="hint">Listings where the asking figure has just been cut to its lowest yet, or that have been on this tracker for three months or more. Worth testing on price or terms, once the agent confirms the site is still available.</p>
     <ul class="left-list" id="insight-leverage"></ul>
     <details class="more" id="insight-more" hidden><summary id="insight-more-n"></summary><ul class="left-list" id="insight-leverage-more"></ul></details>
   </section>
 
   <div class="browse">
   <div class="bar-sentinel" id="bar-sentinel" aria-hidden="true"></div>
-  <div class="controls" id="controls" role="toolbar" aria-label="Filter, search and sort the listings">
+  <div class="controls" id="controls" role="search" aria-label="Filter, search and sort the listings">
     <div class="filter-group search">
       <label class="caption" for="search-box">Search</label>
       <input class="search-input" id="search-box" type="search" placeholder="Search street, postcode or agent" autocomplete="off">
     </div>
-    <button class="filters-toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="bar-filters">Filters &amp; view <span class="n" id="filters-n"></span></button>
+    <button class="filters-toggle" id="filters-toggle" type="button" aria-expanded="false" aria-controls="bar-filters"><span>Filters<span class="fv"> &amp; view</span></span> <span class="n" id="filters-n"></span></button>
     <div class="filter-group sort">
       <label class="sort-label" for="sort-by">Sort</label>
       <select class="sort-select" id="sort-by">
         <option value="default">By area</option>
         <option value="newest">Newest first</option>
         <option value="oldest">Oldest first</option>
-        <option value="price-asc">Price: low to high</option>
-        <option value="price-desc">Price: high to low</option>
+        <option value="price-asc">Lowest price</option>
+        <option value="price-desc">Highest price</option>
         <option value="size-desc">Largest first</option>
       </select>
     </div>
@@ -637,6 +672,7 @@
           <button class="chip-btn" data-filter="view" data-value="schedule" aria-pressed="false">Schedule</button>
         </div>
       </div>
+      <button class="filters-done" type="button" id="filters-done">Show listings</button>
     </div>
   </div>
 
@@ -1905,7 +1941,7 @@
       <span class="tag leasehold">Leasehold</span>
       <span class="tag type">Use class</span>
     </div>
-    <p><strong>How this works:</strong> Listings are gathered from the specialist pub agents and the major commercial portals, filtered to the four target areas, and de-duplicated. "True pub / bar" means already licensed; "convertible" means a Class E (restaurant/retail) unit that could take a licence — flagged because good pub sites in these areas often come to market as restaurants first.</p>
+    <p><strong>How this works:</strong> Listings are gathered from the specialist pub agents and the major commercial portals, filtered to the four target areas, and de-duplicated. "Pubs &amp; bars" are premises marketed as a pub or bar; "Convertible" covers restaurants and other Class E units that could become one, some of which already hold an alcohol licence — flagged because good pub sites in these areas often come to market as restaurants first.</p>
     <p><strong>Refresh cadence:</strong> Daily. Prices and availability change fast — always confirm the current position with the agent on the source link before acting. POA = price on application.</p>
   </footer>
 
@@ -1987,6 +2023,9 @@
         check: !vt ? "" : /^✓ (Listing verified|Re-verified live|Direct )/.test(vt) ? "direct" : /^✓/.test(vt) ? "search" : "weak",
         first: null
       };
+      // A weekly or monthly rent is compared with the others as a yearly figure.
+      if (card.ph.value && /^(\/\s*|per\s+)?(wk|week|pw)\b/i.test(card.ph.terms)) card.ph.value *= 52;
+      else if (card.ph.value && /^(\/\s*|per\s+)?(mo|month|pcm)\b/i.test(card.ph.terms)) card.ph.value *= 12;
       if (card.ph.check) card.setAttribute("data-check", card.ph.check);
       card.ph.psf = perSqFt(card);
       if (v && specs) {   // the long check note folds away; the badge above carries the verdict
@@ -2062,8 +2101,15 @@
     }
 
     // ---- Filters --------------------------------------------------------
+    // After a change made from the floating bar, bring the start of the results back
+    // under it: a shorter list would otherwise leave the reader past the end of it.
+    function toResults(e) {
+      if (e && e.isTrusted === false) return;   // a jump elsewhere on the page drives the filters itself
+      if (!document.getElementById("controls").classList.contains("is-stuck")) return;
+      document.getElementById(state.view === "schedule" ? "schedule" : "listings").scrollIntoView({ block: "start" });
+    }
     buttons.forEach(function (btn) {
-      btn.addEventListener("click", function () {
+      btn.addEventListener("click", function (e) {
         var dim = btn.getAttribute("data-filter");
         state[dim] = btn.getAttribute("data-value");
         if (dim === "view") { try { localStorage.setItem("pubhunt-view", state.view); } catch (e) {} }
@@ -2071,6 +2117,7 @@
           b.setAttribute("aria-pressed", b === btn ? "true" : "false");
         });
         apply();
+        toResults(e);
       });
     });
 
@@ -2102,7 +2149,7 @@
       document.dispatchEvent(new Event("pubhunt:filtered"));
     }
     var searchBox = document.getElementById("search-box");
-    searchBox.addEventListener("input", function () { state.q = searchBox.value; apply(); });
+    searchBox.addEventListener("input", function (e) { state.q = searchBox.value; apply(); toResults(e); });
     try {
       if (localStorage.getItem("pubhunt-view") === "schedule") {
         state.view = "schedule";
@@ -2160,6 +2207,9 @@
           if (x == null || y == null) return x == null ? (y == null ? 0 : 1) : -1;   // blanks last
           return (x < y ? -1 : x > y ? 1 : 0) * (tableSort.asc ? 1 : -1) || a.ph.index - b.ph.index;
         });
+      } else {   // no column chosen: follow the Sort control
+        var by = SORTS[sortSel.value] || SORTS["default"];
+        list.sort(function (a, b) { return by(a.ph, b.ph) || a.ph.index - b.ph.index; });
       }
       return list;
     }
@@ -2185,7 +2235,7 @@
         tr.appendChild(el("td", null, p.type));
         tr.appendChild(el("td", null, deal(card)));
         var price = el("td", "num", p.price || "—");
-        if (p.terms) price.appendChild(el("span", "sub", p.terms.length > 34 ? p.terms.slice(0, 32) + "…" : p.terms));
+        if (p.terms) price.appendChild(el("span", "sub terms", p.terms.length > 34 ? p.terms.slice(0, 32) + "…" : p.terms));
         tr.appendChild(price);
         tr.appendChild(el("td", "num", p.size ? p.size.toLocaleString("en-GB") : "—"));
         tr.appendChild(el("td", "num", p.psf ? pounds(p.psf) : "—"));
@@ -2212,11 +2262,20 @@
         });
         apply();
       }
-      card.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      var bar = document.getElementById("controls");
+      if (bar.classList.contains("filters-open")) {   // the open phone panel would sit on top of the card
+        document.getElementById("filters-toggle").click();
+        document.documentElement.style.setProperty("--bar-h", (bar.offsetHeight + 24) + "px");
+      }
+      // The top of the card lands just under the bar, so its title is never behind it.
+      card.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
       card.classList.remove("flash");
       void card.offsetWidth;
       card.classList.add("flash");
+      clearTimeout(card.ph.flashT);
+      card.ph.flashT = setTimeout(function () { card.classList.remove("flash"); }, 2000);
     }
+    window.pubhuntShowCard = showCard;   // the map's "View listing" uses the same jump
 
     document.getElementById("print-page").addEventListener("click", function () { window.print(); });
     document.getElementById("export-csv").addEventListener("click", function () {
@@ -2244,8 +2303,14 @@
     // where the other side has shown movement. All of it is counted from the
     // cards and data/history.json, so it is only as wide as what is tracked.
     function median(list) {
-      var a = list.slice().sort(function (x, y) { return x - y; });
-      return a.length ? a[Math.floor((a.length - 1) / 2)] : null;
+      var a = list.slice().sort(function (x, y) { return x - y; }), n = a.length;
+      return n ? Math.round((a[Math.floor((n - 1) / 2)] + a[Math.floor(n / 2)]) / 2) : null;
+    }
+    // A cut counts only when the latest figure is lower than every figure recorded before
+    // it, so two agents' quotes alternating on one listing are not read as a reduction.
+    function freshCut(pts) {
+      var last = pts[pts.length - 1];
+      return pts.length > 1 && pts.slice(0, -1).every(function (p) { return p.value > last.value; });
     }
     function renderInsights(listings, alias) {
       var body = document.getElementById("insight-areas");
@@ -2263,7 +2328,7 @@
           go.type = "button";
           go.addEventListener("click", function () {
             document.querySelector('.chip-btn[data-filter="area"][data-value="' + key + '"]').click();
-            document.getElementById("listings").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+            document.getElementById(state.view === "schedule" ? "schedule" : "listings").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
           });
           name.appendChild(go);
         } else name.textContent = label;
@@ -2282,10 +2347,12 @@
       document.getElementById("insight-left-h").textContent = "Left in " + LEFT_WINDOW + " days";
       var since = all.map(function (r) { return r.first_seen; }).sort()[0];
       document.getElementById("insight-basis").textContent = "Asking rent per sq ft is the middle figure among lets that quote both a yearly rent and a floor area; " +
-        "it is an asking level, not an agreed one. \"Gone within\" is the middle time between a listing appearing here and coming off, " +
-        "counted on this tracker" + (since ? " (records start " + fmt(since) + ")" : "") + ", not the agent's full marketing period.";
+        "it is an asking level, not an agreed one, and floor areas are as quoted (some ground floor only, some with basements or upper floors). " +
+        "\"Half went within\" covers only the listings that left in the last " + LEFT_WINDOW + " days: it is the middle time between appearing here and coming off, " +
+        "counted on this tracker" + (since ? " (records start " + fmt(since) + ")" : "") + ", not the agent's full marketing period. Listings still on the page are not counted, " +
+        "so it is not how long a typical listing lasts. \"Listings tracked\" includes those not yet confirmed with the agent.";
 
-      // Room to negotiate: a fresh cut in the asking figure, or three months without a deal.
+      // Room to negotiate: a fresh cut in the asking figure, or three months on the tracker.
       var leads = [];
       cards.forEach(function (card) {
         var rec = listings[card.ph.url] || listings[alias[card.ph.url]];
@@ -2293,11 +2360,11 @@
         var days = daysSince(rec.first_seen);
         var pts = (rec.prices || []).filter(function (p) { return p.value != null; });
         var last = pts[pts.length - 1], prev = pts[pts.length - 2];
-        if (prev && last.value < prev.value && daysSince(last.date) <= 60) {
+        if (freshCut(pts) && daysSince(last.date) <= 60) {
           leads.push({ card: card, rank: 0, days: days, tag: "Reduced",
             why: "Asking figure cut " + Math.round((1 - last.value / prev.value) * 100) + "% to " + pounds(last.value) + " on " + fmt(last.date) });
         } else if (days >= 90) {
-          leads.push({ card: card, rank: 1, days: days, tag: "Long on the market", why: nDays(days) + " on the tracker without a deal" });
+          leads.push({ card: card, rank: 1, days: days, tag: "Long on the market", why: nDays(days) + " on the tracker" });
         }
       });
       leads.sort(function (a, b) { return a.rank - b.rank || b.days - a.days; });
@@ -2310,7 +2377,7 @@
         open.addEventListener("click", function () { showCard(l.card); });
         li.appendChild(el("span", "tag " + (l.rank ? "type" : "exit"), l.tag));
         li.appendChild(open);
-        li.appendChild(el("span", null, l.why));
+        li.appendChild(el("span", null, l.why + (l.card.ph.check === "direct" ? "" : " · " + (CHECK_LABEL[l.card.ph.check] || "not checked").toLowerCase())));
         li.appendChild(el("span", "when", [AREAS[l.card.getAttribute("data-area")], (l.card.ph.price || "POA") + (isRent(l.card) ? " / yr" : "")].join(" · ")));
         (i < 5 ? first : rest).appendChild(li);
       });
@@ -2379,8 +2446,10 @@
     try { if (SORTS[localStorage.getItem("pubhunt-sort")]) sortSel.value = localStorage.getItem("pubhunt-sort"); } catch (e) {}
     sortSel.addEventListener("change", function () {
       try { localStorage.setItem("pubhunt-sort", sortSel.value); } catch (e) {}
+      tableSort = { key: null, asc: true };   // the schedule follows this order until a column is chosen
       sort();
       apply();
+      toResults();
     });
 
     // ---- History (data/history.json) -------------------------------------
@@ -2396,10 +2465,10 @@
       var last = pts[pts.length - 1], prev = pts[pts.length - 2];
       if (prev && last.value !== prev.value) {
         var pct = Math.round(((last.value - prev.value) / prev.value) * 100);
-        var cut = last.value < prev.value;
+        var cut = freshCut(pts), down = last.value < prev.value;
         if (cut && daysSince(last.date) <= 60) card.ph.cut = -pct;
-        box.appendChild(el("span", cut ? "h-cut" : "h-rise",
-          (cut ? "Price cut " : "Price up ") + pounds(prev.value) + " → " + pounds(last.value) +
+        box.appendChild(el("span", cut ? "h-cut" : down ? null : "h-rise",
+          (cut ? "Price cut " : down ? "Quoted figure changed " : "Price up ") + pounds(prev.value) + " → " + pounds(last.value) +
           " (" + (pct > 0 ? "+" : "") + pct + "%) · " + fmt(last.date)));
       }
     }
@@ -2420,18 +2489,17 @@
         if (p && p.price) li.appendChild(el("span", null, p.price));
         li.appendChild(el("span", null, "tracked " + nDays(tracked)));
         if (r.note) li.appendChild(el("span", null, r.note));
-        var st = entry(r.url).stage;
+        var st = [r.url].concat(r.aliases || []).map(function (u) { return entry(u).stage; }).filter(Boolean)[0];
         if (st && st !== "passed") {
           li.appendChild(el("span", "tag exit", "Was in your pipeline: " + STAGES.filter(function (s) { return s[0] === st; })[0][1]));
         }
         li.appendChild(el("span", "when", "left " + fmt(r.removed)));
         list.appendChild(li);
       });
-      spans.sort(function (a, b) { return a - b; });
-      var median = spans[Math.floor((spans.length - 1) / 2)];
+      var mid = median(spans);
       document.getElementById("left-intro").textContent = rows.length + " listing" + (rows.length === 1 ? "" : "s") +
         " dropped off in the last " + LEFT_WINDOW + " days — let, sold, under offer or withdrawn. Half of them were gone within " +
-        nDays(median) + " of first appearing here.";
+        nDays(mid) + " of first appearing here.";
       document.getElementById("left-section").hidden = false;
     }
 
@@ -2463,7 +2531,7 @@
       if (extra) li.appendChild(el("span", cls, extra));
       return li;
     }
-    function renderBrief(j, listings) {
+    function renderBrief(j, listings, failed) {
       var when = j && j.generated, live = cards.filter(function (c) { return entry(c.ph.url).stage !== "passed"; });
       var note = document.getElementById("refresh-note");
       // A hand-written note from an earlier refresh would mislead, so only show today's.
@@ -2483,7 +2551,7 @@
         box.appendChild(briefItem(c, " · " + (n ? "listed here " + nDays(n) + " ago" : "new today") +
           (c.ph.check === "direct" ? "" : " · " + (CHECK_LABEL[c.ph.check] || "").toLowerCase()), "age"));
       });
-      if (!latest.length) box.appendChild(el("li", null, when ? "Nothing new in the last 7 days." : "Loading…"));
+      if (!latest.length) box.appendChild(el("li", null, when ? "Nothing new in the last 7 days." : failed ? "Listing history could not be loaded. Reload to try again." : "Loading…"));
 
       var groups = {}, typical = {};
       live.forEach(function (c) {
@@ -2492,8 +2560,7 @@
         (groups[k] = groups[k] || []).push(c.ph.psf);
       });
       Object.keys(groups).forEach(function (k) {
-        var g = groups[k].sort(function (a, b) { return a - b; });
-        if (g.length >= 3) typical[k] = g[Math.floor((g.length - 1) / 2)];
+        if (groups[k].length >= 3) typical[k] = median(groups[k]);
       });
       var top = live.map(function (c) { return potential(c, typical); })
         .sort(function (a, b) { return b.score - a.score || a.card.ph.index - b.card.ph.index; }).slice(0, 3);
@@ -2504,7 +2571,9 @@
 
     fetch("data/history.json")
       .then(function (r) { return r.ok ? r.json() : null; })
+      .catch(function () { return null; })
       .then(function (j) {
+        var ok = !!(j && j.generated && j.listings);
         var listings = (j && j.listings) || {}, alias = {};
         Object.keys(listings).forEach(function (u) {
           (listings[u].aliases || []).forEach(function (a) { alias[a] = u; });
@@ -2513,11 +2582,27 @@
           var rec = listings[card.ph.url] || listings[alias[card.ph.url]];
           if (rec && !card.ph.first) historyChips(card, rec);
         });
+        // A stage or note saved under a listing's earlier link follows it to the current one.
+        var liveUrl = {}, moved = false;
+        cards.forEach(function (c) { liveUrl[c.ph.url] = true; });
+        cards.forEach(function (card) {
+          var url = card.ph.url, rec = listings[url] || listings[alias[url]];
+          if (!rec || !url || pipe[url]) return;
+          var old = (rec.aliases || []).concat(alias[url] || []).filter(function (a) { return a !== url && !liveUrl[a] && pipe[a]; })[0];
+          if (!old) return;
+          pipe[url] = pipe[old];
+          delete pipe[old];
+          moved = true;
+          var box = card.querySelector(".pipe");
+          if (box) box.remove();
+          buildPipe(card);
+        });
+        if (moved) savePipe();
         sort();
         apply();
         leftList(listings);
-        renderBrief(j, listings);
-        renderInsights(listings, alias);
+        renderBrief(j, listings, !ok);
+        if (ok) renderInsights(listings, alias);
         renderStats();
         renderSchedule();
       })
@@ -2738,7 +2823,7 @@
       });
     });
 
-    document.querySelectorAll(".card[data-pc] .pd-btn").forEach(function (btn) {
+    document.querySelectorAll(".card[data-pc] .card-foot .pd-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var card = btn.closest(".card");
         btn.disabled = true;
@@ -2882,12 +2967,7 @@
       var jump = document.createElement("button");
       jump.type = "button";
       jump.textContent = "View listing ↓";
-      jump.addEventListener("click", function () {
-        card.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
-        card.classList.remove("flash");
-        void card.offsetWidth;
-        card.classList.add("flash");
-      });
+      jump.addEventListener("click", function () { window.pubhuntShowCard(card); });
       actions.appendChild(jump);
       var src = card.querySelector(".src-link");
       if (src && src.href) {
@@ -2905,7 +2985,9 @@
 
     function visible(card) { return card.style.display !== "none"; }
 
+    var built = false;
     function sync(fit) {
+      if (!built) return;   // still locating the listings: leave the note alone
       var shown = [], approx = 0;
       items.forEach(function (it) {
         var on = visible(it.card);
@@ -2971,6 +3053,7 @@
           foot.insertBefore(btn, foot.querySelector(".pd-btn"));
         });
       });
+      built = true;
       sync(true);
     }
 
@@ -3173,6 +3256,19 @@
       toggle.addEventListener("click", function () {
         toggle.setAttribute("aria-expanded", bar.classList.toggle("filters-open") ? "true" : "false");
       });
+      // The panel covers the results while it is open, so it closes from its own
+      // button, with Escape, or with a tap anywhere outside the bar.
+      var done = document.getElementById("filters-done");
+      var shut = function () { if (bar.classList.contains("filters-open")) toggle.click(); };
+      done.addEventListener("click", function () {
+        shut();
+        measure();
+        if (bar.classList.contains("is-stuck")) document.getElementById(document.body.classList.contains("view-schedule") ? "schedule" : "listings").scrollIntoView({ block: "start" });
+      });
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && bar.classList.contains("filters-open")) { shut(); toggle.focus(); }
+      });
+      document.addEventListener("pointerdown", function (e) { if (!bar.contains(e.target)) shut(); });
       var inUse = function () {
         var n = 0;
         Array.prototype.forEach.call(bar.querySelectorAll(".seg"), function (seg) {
@@ -3180,6 +3276,8 @@
           if (seg.id !== "view-filters" && on && on !== seg.querySelector(".chip-btn")) n++;
         });
         document.getElementById("filters-n").textContent = n || "";
+        var shown = document.querySelectorAll('.card:not([style*="display: none"])').length;
+        done.textContent = shown ? "Show " + shown + " listing" + (shown === 1 ? "" : "s") : "No listings match";
       };
       document.addEventListener("pubhunt:filtered", inUse);
       inUse();
@@ -3206,7 +3304,7 @@
       place(false);
       seg.classList.add("has-thumb");
       new MutationObserver(function () { place(true); })
-        .observe(seg, { attributes: true, attributeFilter: ["aria-pressed"], subtree: true });
+        .observe(seg, { attributes: true, attributeFilter: ["aria-pressed"], subtree: true, childList: true, characterData: true });
       if ("ResizeObserver" in window) new ResizeObserver(function () { place(false); }).observe(seg);
     });
   })();
