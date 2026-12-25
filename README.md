@@ -69,8 +69,8 @@ A scheduled cloud agent refreshes the listings every morning. The procedure:
 
    Tip: Zoopla search pages render server-side — enumerate them for candidate
    detail URLs, then verify each detail page individually. An area with zero
-   verified listings keeps its section with an honest `.empty-note` explaining
-   what happened (see Fitzrovia).
+   verified listings simply has no cards: the page hides an empty area section by
+   itself, so say what happened in Today's note.
 
 3. **Dedupe** against the cards already in `index.html` (match on address + source).
 
@@ -118,8 +118,17 @@ A scheduled cloud agent refreshes the listings every morning. The procedure:
      guess a floor area to force a valuation.
 
    Render results in a `<div class="vitals">` block inside the card, after `.specs`,
-   before `.card-foot` — see The Harcourt card for the exact markup (`.v-src` dated
-   header, `.v-row` rows, `.v-flag` for consent warnings). Keep the Marylebone
+   before `.card-foot` (`.v-src` dated header, `.v-row` rows, `.v-flag` for consent
+   warnings):
+
+   ```html
+   <div class="vitals">
+     <span class="v-src">PropertyData checks · 27 Jul 2026</span>
+     <span class="v-row">✓ Verified <strong>Grade II listed</strong> — <span class="v-flag">listed-building consent needed for refit &amp; signage</span></span>
+     <span class="v-row">✓ Verified <strong>Portman Estate conservation area</strong> — external alterations constrained</span>
+   </div>
+   ```
+ Keep the Marylebone
    `.area-vitals` strip's date current if you refresh area stats (crime,
    demographics, restaurants — district level; refresh at most monthly).
    Only report values the API actually returned — never invent figures.
@@ -173,12 +182,15 @@ The page follows Apple's interface principles, set once in the `<style>` block:
 - **Toolbar** — search, the filters, view and sort sit in one translucent bar that floats
   over the listings while you scroll. Filters are segmented controls with a sliding thumb.
   Sort is its own labelled blue control and is always on screen; on a phone the filters
-  open from a "Filters & view" button rather than scrolling sideways.
+  open from a "Filters & view" button rather than scrolling sideways. Controls sit in
+  reading order (search, sort, then the filters) so the keyboard order matches. Choosing
+  a filter while the bar floats brings the start of the results back under it, and every
+  jump to a card lands with the card's top just below the bar.
 - **Motion** — one critically damped curve (`--spring`); controls answer on the press.
   Reduced motion, reduced transparency, high contrast and dark mode are all handled.
 
 When refreshing, add or edit cards with the existing classes only. Never add inline
-styles (the one exception is the `New` tag below), new colours, borders or font sizes.
+styles (the one exception is the `New` tag in step 4 above), new colours, borders or font sizes.
 
 ### Today's note (rewrite every refresh)
 
@@ -187,7 +199,8 @@ lists are built by the page script, but the opening paragraph is yours to write 
 
 `<p class="brief-note" id="refresh-note" data-date="YYYY-MM-DD">…</p>`
 
-- Set `data-date` to today's date (the same day `build_history.py` stamps). The page hides
+- Set `data-date` to today's date (the same day `build_history.py` stamps; it stamps
+  today even when no listing changed, so run it on every refresh and only as part of one). The page hides
   a note whose date is not the latest refresh, so a stale note never shows.
 - Two or three sentences, plain and factual: what is new and worth a call today (true pubs
   and bars first), what came off, and what could not be confirmed. Name the listings.
@@ -211,12 +224,14 @@ The page script adds these to each card at load time — never write them into t
 - **Trading pubs within ~300 m**, from `data/pubs.json`, for cards with a full postcode.
 - **Headline numbers, area counts and rent per sq ft** are counted from the cards when the
   page loads (the static numbers in the markup are only a fallback — still keep them right).
-- **Schedule view, CSV export, search and the "Latest refresh" strip** all read the same
+- **Schedule view, CSV export, search and Today's note** all read the same
   card fields, so consistent wording on the cards is what keeps them clean.
-- **Market insights** — a by-area table (listings on the market, pubs and bars, typical
-  asking rent per sq ft, new this week, how many left recently and how fast) and a
-  "Room to negotiate" list (asking figure cut in the last 60 days, or 90+ days on the
-  tracker). There is no agent desk, fee estimate or client report: do not add them back.
+- **Market insights** — a by-area table (listings tracked, pubs and bars, typical asking
+  rent per sq ft, new this week, how many left recently, and how quickly half of those
+  went) and a "Room to negotiate" list (asking figure cut to its lowest yet in the last 60
+  days, or 90+ days on the tracker). The limits of each figure are stated under the table:
+  keep that note honest if the method changes. There is no agent desk, fee estimate or
+  client report: do not add them back.
 
 ### Known gone — do not re-add
 
@@ -276,4 +291,5 @@ The scheduled agent should mention notable new signals in its final summary.
   URL. Never invent a listing, address, price, or link.
 - If an area turns up nothing new, keep its existing listings and just refresh the date.
 - POA = price on application.
-- Keep the four area sections even if one is empty (use the existing empty-state note).
+- Keep the four area sections in the markup even if one has no cards (the page hides an
+  empty one; explain it in Today's note).
